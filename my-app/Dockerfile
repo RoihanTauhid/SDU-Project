@@ -9,7 +9,7 @@ RUN npm ci
 COPY . .
 
 # Terima URL API saat build time (Coolify Build Variable)
-ARG VITE_API_URL=https://api-sdu.roihantauhid.web.id/
+ARG VITE_API_URL=https://api.sdu-project.web.id/
 ENV VITE_API_URL=$VITE_API_URL
 
 # Batasi memori Node.js agar build aman di VPS
