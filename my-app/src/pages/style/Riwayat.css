@@ -1202,16 +1202,44 @@
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
+    margin-bottom: 18px;
   }
   .sdu-rw-title {
     font-size: 1.5rem;
+    margin-bottom: 0;
   }
   .sdu-rw-header .sdu-btn-primary {
     width: 100%;
     justify-content: center;
     min-height: 46px;
   }
-  .sdu-rw-summary-grid,
+  .sdu-rw-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .sdu-rw-summary-card {
+    padding: 12px;
+    gap: 8px;
+    border-radius: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sdu-rw-sum-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+  .sdu-rw-sum-label {
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+  .sdu-rw-sum-val {
+    font-size: 0.96rem;
+    line-height: 1.2;
+    word-break: break-word;
+  }
   .sdu-rw-grid,
   .sdu-rw-loading-grid {
     grid-template-columns: 1fr;

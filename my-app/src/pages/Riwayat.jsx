@@ -302,10 +302,6 @@ function Riwayat() {
               <FontAwesomeIcon icon={faClockRotateLeft} /> RIWAYAT TRANSAKSI
             </span>
             <h1 className="sdu-rw-title">Riwayat Setoran Sampah Anda</h1>
-            <p className="sdu-rw-subtitle">
-              Pantau status penjemputan, cari arsip slip digital, dan lacak
-              pencairan dana dengan cepat.
-            </p>
           </div>
 
           <button
