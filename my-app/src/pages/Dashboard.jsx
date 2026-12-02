@@ -260,6 +260,17 @@ function Dashboard() {
           </div>
         )}
 
+        {/* Mobile-Only Tombol Ajukan Setor di Bawah Tracking Card */}
+        <div className="sdu-mobile-setor-wrap">
+          <button
+            className="sdu-btn-add-setor"
+            onClick={() => navigate("/transaksi")}
+          >
+            <FontAwesomeIcon icon={faPlus} />
+            <span>Ajukan Setor Sampah</span>
+          </button>
+        </div>
+
         {/* ========================================================
             3 METRIC KPI CARDS
         ======================================================== */}

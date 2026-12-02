@@ -82,6 +82,10 @@
   transform: translateY(-2px);
 }
 
+.sdu-mobile-setor-wrap {
+  display: none;
+}
+
 /* ============================================================
    ACTIVE PICKUP TRACKING BANNER
 ============================================================ */
@@ -938,14 +942,20 @@
   .sdu-dash-header {
     flex-direction: column;
     align-items: stretch;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 14px;
   }
   .sdu-dash-greeting {
     font-size: 1.55rem;
+    margin-bottom: 0;
   }
-  .sdu-dash-subtitle {
-    font-size: 0.88rem;
+  .sdu-dash-subtitle,
+  .sdu-dash-header-right {
+    display: none;
+  }
+  .sdu-mobile-setor-wrap {
+    display: block;
+    margin-bottom: 20px;
   }
   .sdu-btn-add-setor {
     width: 100%;
@@ -955,7 +965,7 @@
   .sdu-tracking-banner {
     padding: 18px 16px;
     border-radius: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
   }
   .sdu-track-top {
     flex-direction: column;
