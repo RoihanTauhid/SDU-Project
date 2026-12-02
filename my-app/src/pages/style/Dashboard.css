@@ -8,6 +8,7 @@
   min-height: calc(100vh - 72px);
   padding: 40px 0 70px 0;
   color: #0f172a;
+  overflow-x: hidden;
 }
 
 .sdu-dashboard-container {
@@ -407,6 +408,24 @@
 .sdu-kpi-tag-sub {
   font-size: 0.76rem;
   color: #64748b;
+}
+
+.sdu-kpi-carousel-dots {
+  display: none;
+}
+
+.sdu-kpi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.sdu-kpi-dot.active {
+  width: 22px;
+  background: #0f172a;
 }
 
 /* ============================================================
@@ -938,6 +957,40 @@
   }
   .sdu-dashboard-container {
     padding: 0 14px;
+  }
+  .sdu-kpi-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    margin: 0 -14px 10px -14px;
+    padding: 4px 14px 8px 14px;
+    scrollbar-width: none;
+  }
+  .sdu-kpi-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .sdu-kpi-card {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .sdu-kpi-card:hover {
+    transform: none;
+  }
+  .sdu-kpi-number {
+    font-size: 1.75rem;
+    margin-bottom: 10px;
+  }
+  .sdu-kpi-carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 22px;
   }
   .sdu-dash-header {
     flex-direction: column;

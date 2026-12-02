@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   getDashboardUser,
@@ -53,6 +53,36 @@ function Dashboard() {
   const [hargaList, setHargaList] = useState([]);
   const [showTarifModal, setShowTarifModal] = useState(false);
   const [showPanduanModal, setShowPanduanModal] = useState(false);
+  const [activeKpiIndex, setActiveKpiIndex] = useState(0);
+  const kpiCarouselRef = useRef(null);
+
+  const handleKpiScroll = () => {
+    const el = kpiCarouselRef.current;
+    if (!el || el.children.length === 0) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let closestIndex = 0;
+    let minDistance = Infinity;
+    Array.from(el.children).forEach((child, idx) => {
+      const childCenter = child.offsetLeft + child.offsetWidth / 2;
+      const dist = Math.abs(center - childCenter);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIndex = idx;
+      }
+    });
+    setActiveKpiIndex(closestIndex);
+  };
+
+  const scrollToKpi = (idx) => {
+    const el = kpiCarouselRef.current;
+    if (!el || !el.children[idx]) return;
+    el.children[idx].scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+    setActiveKpiIndex(idx);
+  };
 
   useEffect(() => {
     if (!user.id) return;
@@ -272,9 +302,13 @@ function Dashboard() {
         </div>
 
         {/* ========================================================
-            3 METRIC KPI CARDS
+            3 METRIC KPI CARDS (Carousel di Mobile / Grid di Desktop)
         ======================================================== */}
-        <div className="sdu-kpi-grid">
+        <div
+          className="sdu-kpi-grid"
+          ref={kpiCarouselRef}
+          onScroll={handleKpiScroll}
+        >
           {/* Card 1: Total Pendapatan */}
           <div className="sdu-kpi-card">
             <div className="sdu-kpi-top">
@@ -323,6 +357,19 @@ function Dashboard() {
               <span className="sdu-kpi-tag-sub">Tingkat sukses 100%</span>
             </div>
           </div>
+        </div>
+
+        {/* Mobile Carousel Dots */}
+        <div className="sdu-kpi-carousel-dots" aria-label="Navigasi KPI">
+          {[0, 1, 2].map((idx) => (
+            <button
+              key={idx}
+              type="button"
+              className={`sdu-kpi-dot ${activeKpiIndex === idx ? "active" : ""}`}
+              onClick={() => scrollToKpi(idx)}
+              aria-label={`Lihat kartu ringkasan ${idx + 1}`}
+            />
+          ))}
         </div>
 
         {/* ========================================================
