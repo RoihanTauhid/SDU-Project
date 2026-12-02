@@ -433,22 +433,34 @@
   }
 }
 
+@media (max-width: 768px) {
+  .sdu-auth-actions {
+    display: none;
+  }
+}
+
 @media (max-width: 540px) {
   .sdu-navbar-container {
-    padding: 10px 14px;
+    padding: 10px 16px;
     gap: 10px;
+  }
+  .sdu-brand {
+    gap: 10px;
+    min-width: 0;
   }
   .sdu-brand-icon {
     width: 36px;
     height: 36px;
     border-radius: 10px;
     font-size: 1.05rem;
+    flex-shrink: 0;
   }
   .sdu-brand-title {
     font-size: 1.05rem;
   }
   .sdu-brand-subtitle {
     font-size: 0.6rem;
+    letter-spacing: 0.05em;
   }
   .sdu-profile-info {
     display: none;
@@ -457,7 +469,7 @@
     padding: 3px;
   }
   .sdu-mobile-menu {
-    padding: 12px 14px 18px 14px;
+    padding: 12px 16px 20px 16px;
   }
   .sdu-mobile-link {
     min-height: 44px;
@@ -465,6 +477,10 @@
     align-items: center;
   }
   .sdu-mobile-auth-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sdu-mobile-auth-grid a {
+    min-height: 44px;
   }
 }
