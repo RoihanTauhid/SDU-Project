@@ -98,7 +98,7 @@ function LandingPage() {
               instan, serta kontribusi nyata menjaga bumi.
             </p>
 
-            <div className="sdu-hero-actions">
+            <div className="sdu-hero-actions desktop-only">
               <button
                 className="sdu-btn-primary"
                 onClick={() => navigate("/transaksi")}
@@ -226,6 +226,24 @@ function LandingPage() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Mobile-Only Action Buttons below Hero Image */}
+            <div className="sdu-hero-actions mobile-only">
+              <button
+                className="sdu-btn-primary"
+                onClick={() => navigate("/transaksi")}
+              >
+                <span>Mulai Setor Sampah</span>
+                <FontAwesomeIcon icon={faArrowRight} />
+              </button>
+
+              <button
+                className="sdu-btn-secondary"
+                onClick={scrollToCaraKerja}
+              >
+                <span>Pelajari Cara Kerja</span>
+              </button>
             </div>
           </div>
         </div>

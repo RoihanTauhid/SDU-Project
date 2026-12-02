@@ -305,8 +305,9 @@
   background: #006241;
 }
 
-/* Mobile-only 4 corner bubbles hidden on desktop/laptop */
-.sdu-mobile-hero-bubbles {
+/* Mobile-only 4 corner bubbles & mobile buttons hidden on desktop/laptop */
+.sdu-mobile-hero-bubbles,
+.sdu-hero-actions.mobile-only {
   display: none;
 }
 
@@ -961,34 +962,43 @@
     padding: 0 16px;
   }
   .sdu-hero-container {
-    gap: 28px;
+    gap: 18px;
   }
   .sdu-pill-badge {
     font-size: 0.76rem;
     padding: 6px 12px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     max-width: 100%;
     line-height: 1.35;
   }
   .sdu-hero-title {
     font-size: 1.85rem;
     line-height: 1.22;
-    margin-bottom: 12px;
+    margin-bottom: 0;
   }
   .sdu-hero-desc {
-    font-size: 0.94rem;
-    line-height: 1.6;
-    margin-bottom: 22px;
+    display: none;
   }
-  .sdu-hero-actions {
-    flex-direction: column;
-    align-items: stretch;
+  .sdu-hero-actions.desktop-only {
+    display: none;
+  }
+  .sdu-hero-actions.mobile-only {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 24px;
+    margin: 24px 0 0 0;
   }
-  .sdu-btn-primary,
-  .sdu-btn-secondary,
-  .sdu-btn-wa {
+  .sdu-hero-actions.mobile-only .sdu-btn-primary,
+  .sdu-hero-actions.mobile-only .sdu-btn-secondary {
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 0.8rem;
+    min-height: 46px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .sdu-cta-buttons .sdu-btn-primary,
+  .sdu-cta-buttons .sdu-btn-wa {
     width: 100%;
     justify-content: center;
     min-height: 48px;
@@ -1270,6 +1280,12 @@
   }
   .sdu-mbubble-text span {
     font-size: 0.58rem;
+  }
+  .sdu-hero-actions.mobile-only .sdu-btn-primary,
+  .sdu-hero-actions.mobile-only .sdu-btn-secondary {
+    font-size: 0.74rem;
+    padding: 10px 8px;
+    gap: 5px;
   }
 }
 
