@@ -185,6 +185,47 @@ function LandingPage() {
                   Cek Jadwal
                 </button>
               </div>
+
+              {/* Mobile-Only 4 Corner Floating Bubbles (Referensi Layout Mobile) */}
+              <div className="sdu-mobile-hero-bubbles">
+                <div className="sdu-mbubble sdu-mbubble-tl">
+                  <div className="sdu-mbubble-icon green">
+                    <FontAwesomeIcon icon={faTruckFast} />
+                  </div>
+                  <div className="sdu-mbubble-text">
+                    <strong>100% Jemput Rumah</strong>
+                    <span>Bebas repot antar</span>
+                  </div>
+                </div>
+
+                <div className="sdu-mbubble sdu-mbubble-tr">
+                  <div className="sdu-mbubble-icon blue">
+                    <FontAwesomeIcon icon={faScaleBalanced} />
+                  </div>
+                  <div className="sdu-mbubble-text">
+                    <strong>Timbangan Murni</strong>
+                    <span>Transparan di tempat</span>
+                  </div>
+                </div>
+
+                <div className="sdu-mbubble sdu-mbubble-bl">
+                  <div className="sdu-mbubble-icon amber">
+                    <FontAwesomeIcon icon={faMoneyBillWave} />
+                  </div>
+                  <div className="sdu-mbubble-text">
+                    <strong>Pencairan Tunai</strong>
+                    <span>Langsung / transfer</span>
+                  </div>
+                </div>
+
+                <div className="sdu-mbubble sdu-mbubble-br dark">
+                  <span className="sdu-mbubble-dot" />
+                  <div className="sdu-mbubble-text">
+                    <strong>Rp 185.000 / bln</strong>
+                    <span>Estimasi pendapatan</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

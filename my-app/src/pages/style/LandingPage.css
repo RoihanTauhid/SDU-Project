@@ -305,6 +305,11 @@
   background: #006241;
 }
 
+/* Mobile-only 4 corner bubbles hidden on desktop/laptop */
+.sdu-mobile-hero-bubbles {
+  display: none;
+}
+
 /* ============================================================
    2. SECTION TENTANG & MASTER KATALOG MATERI
 ============================================================ */
@@ -990,30 +995,115 @@
     font-size: 0.92rem;
   }
   .sdu-micro-benefits {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding-top: 18px;
+    display: none;
   }
-  .sdu-benefit-item {
+  .sdu-hero-image-card {
+    position: relative;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 22px;
+    padding: 16px 8px;
+    margin: 14px 0 18px 0;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 10px 12px;
   }
   .sdu-main-hero-img {
-    max-height: 240px;
-    border-radius: 18px;
+    height: 235px;
+    max-height: 235px;
+    border-radius: 16px;
   }
-  .sdu-float-top {
-    position: static;
-    margin-top: 12px;
-    width: 100%;
-    border-radius: 14px;
-    padding: 12px 14px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-  }
+  .sdu-float-top,
   .sdu-float-bottom {
     display: none;
+  }
+  .sdu-mobile-hero-bubbles {
+    display: block;
+  }
+  .sdu-mbubble {
+    position: absolute;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 8px 10px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    max-width: calc(50% - 10px);
+  }
+  .sdu-mbubble-tl {
+    top: -14px;
+    left: 6px;
+  }
+  .sdu-mbubble-tr {
+    top: -14px;
+    right: 6px;
+  }
+  .sdu-mbubble-bl {
+    bottom: -14px;
+    left: 6px;
+  }
+  .sdu-mbubble-br {
+    bottom: -14px;
+    right: 6px;
+  }
+  .sdu-mbubble.dark {
+    background: #0f172a;
+    border-color: #1e293b;
+    color: #ffffff;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25);
+  }
+  .sdu-mbubble-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+  .sdu-mbubble-icon.green {
+    background: #d1fae5;
+    color: #059669;
+  }
+  .sdu-mbubble-icon.blue {
+    background: #e0f2fe;
+    color: #0284c7;
+  }
+  .sdu-mbubble-icon.amber {
+    background: #fef3c7;
+    color: #d97706;
+  }
+  .sdu-mbubble-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    flex-shrink: 0;
+  }
+  .sdu-mbubble-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sdu-mbubble-text strong {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+  .sdu-mbubble-text span {
+    font-size: 0.63rem;
+    color: #64748b;
+    line-height: 1.2;
+  }
+  .sdu-mbubble.dark .sdu-mbubble-text strong {
+    color: #ffffff;
+  }
+  .sdu-mbubble.dark .sdu-mbubble-text span {
+    color: #94a3b8;
   }
   .sdu-catalog-section,
   .sdu-steps-section,
@@ -1161,6 +1251,25 @@
   .sdu-footer-bottom {
     text-align: left;
     padding-top: 16px;
+  }
+}
+
+@media (max-width: 375px) {
+  .sdu-mbubble {
+    padding: 7px 8px;
+    gap: 6px;
+    max-width: calc(50% - 7px);
+  }
+  .sdu-mbubble-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+  .sdu-mbubble-text strong {
+    font-size: 0.68rem;
+  }
+  .sdu-mbubble-text span {
+    font-size: 0.58rem;
   }
 }
 
