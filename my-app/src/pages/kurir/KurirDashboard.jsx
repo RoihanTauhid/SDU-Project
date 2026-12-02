@@ -19,6 +19,10 @@ import {
   faCheck,
   faXmark,
   faRoute,
+  faKey,
+  faEye,
+  faEyeSlash,
+  faLock,
 } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
@@ -27,6 +31,7 @@ import {
   updateStatusTugas,
   updateStatusKurir,
 } from "../../services/kurirService";
+import { ubahPasswordUser } from "../../services/userService";
 import { getUploadUrl } from "../../config/api";
 import "./style/KurirDashboard.css";
 
@@ -49,6 +54,15 @@ export default function KurirDashboard() {
   const [completing, setCompleting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successToast, setSuccessToast] = useState("");
+
+  // Modal Ubah Password Kurir
+  const [pwModalOpen, setPwModalOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPw, setShowPw] = useState(false);
+  const [pwLoading, setPwLoading] = useState(false);
+  const [pwError, setPwError] = useState("");
 
   const fetchData = useCallback(
     async (showSpinner = true) => {
@@ -125,6 +139,42 @@ export default function KurirDashboard() {
     }, 4000);
   };
 
+  const handleChangeKurirPassword = async (e) => {
+    e.preventDefault();
+    setPwError("");
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      setPwError("Semua kolom password wajib diisi.");
+      return;
+    }
+    if (newPassword.trim().length < 6) {
+      setPwError("Password baru minimal 6 karakter.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwError("Konfirmasi password baru tidak cocok.");
+      return;
+    }
+
+    try {
+      setPwLoading(true);
+      await ubahPasswordUser(user.id, {
+        currentPassword,
+        newPassword,
+        confirmPassword,
+      });
+      setPwModalOpen(false);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      showToast("Password akun kurir berhasil diperbarui!");
+    } catch (err) {
+      setPwError(err.message || "Gagal memperbarui password.");
+    } finally {
+      setPwLoading(false);
+    }
+  };
+
   // Grouping tasks
   const tugasAktif = tugas.filter((t) =>
     ["Menunggu", "Diproses", "Dijemput"].includes(t.status)
@@ -195,6 +245,16 @@ export default function KurirDashboard() {
               title="Perbarui Data"
             >
               <FontAwesomeIcon icon={faRotateRight} />
+            </button>
+            <button
+              className="sdu-btn-kurir-refresh"
+              onClick={() => {
+                setPwError("");
+                setPwModalOpen(true);
+              }}
+              title="Ubah Password"
+            >
+              <FontAwesomeIcon icon={faKey} />
             </button>
             <button
               className="sdu-btn-kurir-logout"
@@ -562,6 +622,102 @@ export default function KurirDashboard() {
           </div>
         )}
       </main>
+
+      {/* Modal Ubah Password Kurir */}
+      {pwModalOpen && (
+        <div
+          className="sdu-kurir-modal-overlay"
+          onClick={() => setPwModalOpen(false)}
+        >
+          <div
+            className="sdu-kurir-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sdu-kurir-modal-header">
+              <div>
+                <h3>Ubah Password Akun</h3>
+                <p>Perbarui kata sandi login kurir Anda.</p>
+              </div>
+              <button
+                type="button"
+                className="sdu-kurir-modal-close"
+                onClick={() => setPwModalOpen(false)}
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
+            </div>
+
+            <form className="sdu-kurir-pw-form" onSubmit={handleChangeKurirPassword}>
+              <div className="sdu-kurir-pw-field">
+                <label>
+                  <FontAwesomeIcon icon={faLock} /> Password Saat Ini
+                </label>
+                <div className="sdu-kurir-pw-input-wrap">
+                  <input
+                    type={showPw ? "text" : "password"}
+                    placeholder="Password lama"
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="sdu-kurir-eye-btn"
+                    onClick={() => setShowPw((prev) => !prev)}
+                  >
+                    <FontAwesomeIcon icon={showPw ? faEyeSlash : faEye} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="sdu-kurir-pw-field">
+                <label>
+                  <FontAwesomeIcon icon={faLock} /> Password Baru
+                </label>
+                <input
+                  type={showPw ? "text" : "password"}
+                  placeholder="Minimal 6 karakter"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="sdu-kurir-pw-field">
+                <label>
+                  <FontAwesomeIcon icon={faLock} /> Konfirmasi Password Baru
+                </label>
+                <input
+                  type={showPw ? "text" : "password"}
+                  placeholder="Ulangi password baru"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                />
+              </div>
+
+              {pwError && <div className="sdu-kurir-pw-error">{pwError}</div>}
+
+              <div className="sdu-kurir-pw-actions">
+                <button
+                  type="button"
+                  className="sdu-btn-pw-cancel"
+                  onClick={() => setPwModalOpen(false)}
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="sdu-btn-pw-save"
+                  disabled={pwLoading}
+                >
+                  {pwLoading ? "Menyimpan..." : "Simpan Password"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

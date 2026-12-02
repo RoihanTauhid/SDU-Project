@@ -581,8 +581,25 @@
 }
 
 @media (max-width: 640px) {
+  .auth-branding {
+    padding: 24px 16px;
+  }
+  .branding-quote,
+  .branding-features {
+    display: none;
+  }
+  .auth-form-section {
+    padding: 20px 12px 36px 12px;
+  }
+  .register-form {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
   .form-grid-2 {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+  .submit-btn {
+    min-height: 48px;
   }
 }

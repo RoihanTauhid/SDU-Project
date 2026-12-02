@@ -929,23 +929,65 @@
 }
 
 @media (max-width: 768px) {
+  .sdu-user-dashboard {
+    padding: 20px 0 48px 0;
+  }
+  .sdu-dashboard-container {
+    padding: 0 14px;
+  }
   .sdu-dash-header {
     flex-direction: column;
     align-items: stretch;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .sdu-dash-greeting {
+    font-size: 1.55rem;
+  }
+  .sdu-dash-subtitle {
+    font-size: 0.88rem;
   }
   .sdu-btn-add-setor {
     width: 100%;
     justify-content: center;
+    min-height: 46px;
+  }
+  .sdu-tracking-banner {
+    padding: 18px 16px;
+    border-radius: 16px;
+    margin-bottom: 20px;
   }
   .sdu-track-top {
     flex-direction: column;
     align-items: flex-start;
+    gap: 14px;
   }
   .sdu-track-right {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sdu-step-title {
+    font-size: 0.74rem;
+    text-align: center;
   }
   .sdu-quick-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .sdu-kpi-card {
+    padding: 18px 16px;
+  }
+  .sdu-tarif-modal-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .sdu-tarif-modal-prices {
+    width: 100%;
+    justify-content: space-between;
   }
 }

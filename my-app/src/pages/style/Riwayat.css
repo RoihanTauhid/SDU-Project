@@ -1195,14 +1195,36 @@
 }
 
 @media (max-width: 640px) {
+  .sdu-riwayat-container {
+    padding: 20px 14px 48px 14px;
+  }
   .sdu-rw-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .sdu-rw-title {
+    font-size: 1.5rem;
+  }
+  .sdu-rw-header .sdu-btn-primary {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
   }
   .sdu-rw-summary-grid,
   .sdu-rw-grid,
   .sdu-rw-loading-grid {
     grid-template-columns: 1fr;
+  }
+  .sdu-rw-filter-pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdu-rw-search {
+    min-width: 0;
+    width: 100%;
   }
   .sdu-rw-toolbar {
     flex-direction: column;
@@ -1210,6 +1232,8 @@
   }
   .sdu-rw-toolbar-actions {
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .sdu-rw-pagination-bar {
     flex-direction: column;
@@ -1217,6 +1241,19 @@
   }
   .sdu-rw-pg-nav span {
     display: none;
+  }
+  .sdu-detail-popup-card {
+    border-radius: 16px;
+  }
+  .sdu-popup-actions,
+  .sdu-slip-footer {
+    flex-direction: column;
+  }
+  .sdu-btn-outline-popup,
+  .sdu-btn-wa-popup,
+  .sdu-btn-close-popup {
+    width: 100%;
+    min-height: 44px;
   }
 }
 

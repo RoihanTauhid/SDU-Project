@@ -434,10 +434,37 @@
 }
 
 @media (max-width: 540px) {
+  .sdu-navbar-container {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .sdu-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+  }
+  .sdu-brand-title {
+    font-size: 1.05rem;
+  }
+  .sdu-brand-subtitle {
+    font-size: 0.6rem;
+  }
   .sdu-profile-info {
     display: none;
   }
   .sdu-profile-pill {
     padding: 3px;
+  }
+  .sdu-mobile-menu {
+    padding: 12px 14px 18px 14px;
+  }
+  .sdu-mobile-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .sdu-mobile-auth-grid {
+    grid-template-columns: 1fr;
   }
 }

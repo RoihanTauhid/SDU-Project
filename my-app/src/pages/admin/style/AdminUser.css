@@ -529,3 +529,29 @@
   font-size: 13.5px;
   margin: 0;
 }
+
+@media (max-width: 640px) {
+  .sdu-verif-alert-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sdu-verif-banner-btn {
+    width: 100%;
+    text-align: center;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sdu-user-search-wrapper {
+    min-width: 0;
+    width: 100%;
+  }
+  .sdu-admin-user-table {
+    min-width: 640px;
+  }
+  .sdu-admin-user-table th,
+  .sdu-admin-user-table td {
+    padding: 12px;
+  }
+}

@@ -10,7 +10,9 @@
   align-items: center;
   justify-content: space-between;
   background: #0f3e2e;
-  padding: 12px 18px;
+  padding: 10px 16px;
+  height: 56px;
+  width: 100%;
   color: #ffffff;
   position: sticky;
   top: 0;

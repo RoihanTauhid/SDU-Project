@@ -701,4 +701,17 @@
       .sdu-formal-list {
         grid-template-columns: 1fr;
       }
+      .sdu-citizen-profile-card,
+      .sdu-ktp-verif-panel {
+        padding: 16px;
+      }
+      .sdu-ktp-action-buttons {
+        width: 100%;
+      }
+      .sdu-btn-approve-verif,
+      .sdu-btn-reject-verif {
+        flex: 1;
+        justify-content: center;
+        min-height: 44px;
+      }
     }

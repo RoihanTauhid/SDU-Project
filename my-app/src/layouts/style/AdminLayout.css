@@ -249,17 +249,53 @@
 
 /* Responsive */
 @media (max-width: 900px) {
+  .sdu-admin-wrapper {
+    flex-direction: column;
+  }
+  .sdu-admin-main-container {
+    width: 100%;
+  }
   .sdu-admin-top-microbar {
-    padding: 10px 16px;
+    padding: 10px 14px;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .sdu-topbar-search {
     display: none;
   }
   .sdu-admin-page-body {
-    padding: 20px 16px 40px 16px;
+    padding: 18px 14px 48px 14px;
   }
   .sdu-admin-header-row {
     flex-direction: column;
     align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .sdu-admin-header-right {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .sdu-tag-badge.neutral,
+  .sdu-tag-badge.active-live {
+    display: none;
+  }
+  .sdu-topbar-link span {
+    display: none;
+  }
+  .sdu-admin-main-title {
+    font-size: 1.45rem;
+  }
+  .sdu-admin-header-icon-box {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .sdu-admin-main-subtitle {
+    font-size: 0.84rem;
   }
 }

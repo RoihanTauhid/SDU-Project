@@ -311,13 +311,38 @@
   }
   .auth-branding {
     width: 100%;
-    padding: 36px 20px;
+    padding: 32px 20px;
   }
   .auth-form-section {
     width: 100%;
-    padding: 30px 16px;
+    padding: 28px 16px;
   }
   .login-form {
     padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-branding {
+    padding: 24px 16px;
+  }
+  .branding-logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+  }
+  .branding-quote {
+    display: none;
+  }
+  .auth-form-section {
+    padding: 20px 14px 36px 14px;
+  }
+  .login-form {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+  .submit-btn {
+    min-height: 48px;
   }
 }

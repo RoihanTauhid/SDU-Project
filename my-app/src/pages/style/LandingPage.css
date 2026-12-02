@@ -947,8 +947,44 @@
 }
 
 @media (max-width: 640px) {
+  .sdu-hero-section {
+    padding: 28px 0 48px 0;
+  }
+  .sdu-hero-container,
+  .sdu-section-container {
+    padding: 0 16px;
+  }
   .sdu-hero-title {
-    font-size: 2.1rem;
+    font-size: 1.95rem;
+  }
+  .sdu-hero-desc {
+    font-size: 0.95rem;
+  }
+  .sdu-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sdu-btn-primary,
+  .sdu-btn-secondary,
+  .sdu-btn-wa {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+  .sdu-float-top {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+  }
+  .sdu-catalog-section,
+  .sdu-how-section,
+  .sdu-impact-section,
+  .sdu-testi-section,
+  .sdu-cta-section {
+    padding: 52px 0;
+  }
+  .sdu-section-title {
+    font-size: 1.6rem;
   }
   .sdu-material-grid {
     grid-template-columns: 1fr;
@@ -962,11 +998,21 @@
   .sdu-section-header-row {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
   }
   .sdu-micro-benefits {
     grid-template-columns: 1fr;
   }
   .sdu-float-bottom {
     display: none;
+  }
+  .sdu-cta-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+  .sdu-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }

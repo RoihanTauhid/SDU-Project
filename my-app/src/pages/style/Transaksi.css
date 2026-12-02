@@ -987,19 +987,36 @@
 }
 
 @media (max-width: 640px) {
+  .sdu-tx-page {
+    padding: 20px 0 48px 0;
+  }
+  .sdu-tx-container {
+    padding: 0 14px;
+  }
   .sdu-tx-header {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
+  }
+  .sdu-tx-title {
+    font-size: 1.45rem;
+  }
+  .sdu-tx-card {
+    padding: 18px 14px;
+    border-radius: 16px;
   }
   .sdu-cat-selector-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
   .sdu-stepper-counter-row {
     flex-direction: column;
     align-items: stretch;
   }
   .sdu-preset-pills {
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
   }
   .sdu-income-estimate-card {
     flex-direction: column;
@@ -1007,6 +1024,21 @@
   }
   .sdu-time-slots-grid {
     grid-template-columns: 1fr;
+  }
+  .sdu-confirm-modal-card {
+    border-radius: 16px;
+  }
+  .sdu-confirm-body {
+    padding: 16px 14px;
+  }
+  .sdu-confirm-footer {
+    flex-direction: column-reverse;
+    padding: 14px;
+  }
+  .sdu-btn-confirm-cancel,
+  .sdu-btn-confirm-submit {
+    width: 100%;
+    min-height: 46px;
   }
 }
 

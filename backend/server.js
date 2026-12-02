@@ -1682,6 +1682,73 @@ app.put("/user/:id", (req, res) => {
   });
 });
 
+app.put("/user/:id/password", (req, res) => {
+  const { id } = req.params;
+  const { currentPassword, newPassword, confirmPassword } = req.body;
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({
+      message: "Password lama dan password baru wajib diisi.",
+    });
+  }
+
+  if (newPassword.trim().length < 6) {
+    return res.status(400).json({
+      message: "Password baru minimal 6 karakter.",
+    });
+  }
+
+  if (confirmPassword !== undefined && newPassword !== confirmPassword) {
+    return res.status(400).json({
+      message: "Konfirmasi password baru tidak cocok.",
+    });
+  }
+
+  if (newPassword === currentPassword) {
+    return res.status(400).json({
+      message: "Password baru harus berbeda dari password saat ini.",
+    });
+  }
+
+  db.query("SELECT id, password FROM user WHERE id = ?", [id], (selErr, rows) => {
+    if (selErr) {
+      console.error(selErr);
+      return res.status(500).json({
+        message: "Gagal memverifikasi data pengguna.",
+      });
+    }
+
+    if (!rows || rows.length === 0) {
+      return res.status(404).json({
+        message: "Akun pengguna tidak ditemukan.",
+      });
+    }
+
+    if (rows[0].password !== currentPassword) {
+      return res.status(400).json({
+        message: "Password saat ini tidak sesuai.",
+      });
+    }
+
+    db.query(
+      "UPDATE user SET password = ? WHERE id = ?",
+      [newPassword, id],
+      (updErr) => {
+        if (updErr) {
+          console.error(updErr);
+          return res.status(500).json({
+            message: "Gagal memperbarui password.",
+          });
+        }
+
+        res.json({
+          message: "Password berhasil diperbarui.",
+        });
+      }
+    );
+  });
+});
+
 app.post("/upload-profil", uploadProfil.single("foto"), (req, res) => {
   if (!req.file) {
     return res.status(400).json({

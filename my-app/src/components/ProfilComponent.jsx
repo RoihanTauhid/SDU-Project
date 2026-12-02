@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   getProfilUser,
   ubahProfilUser,
+  ubahPasswordUser,
   uploadProfilUser,
 } from "../services/userService";
 import { getUploadUrl } from "../config/api";
@@ -18,6 +19,11 @@ import {
   faShieldHalved,
   faIdCard,
   faAt,
+  faLock,
+  faEye,
+  faEyeSlash,
+  faKey,
+  faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
 
 function ProfilComponent({ redirecTo = "/dashboard", isEmbedded = false }) {
@@ -33,6 +39,18 @@ function ProfilComponent({ redirecTo = "/dashboard", isEmbedded = false }) {
   const [previewFoto, setPreviewFoto] = useState(null);
   const [loading, setLoading] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
+
+  // State Ubah Password
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showCurrentPw, setShowCurrentPw] = useState(false);
+  const [showNewPw, setShowNewPw] = useState(false);
+  const [showConfirmPw, setShowConfirmPw] = useState(false);
+  const [pwLoading, setPwLoading] = useState(false);
+  const [pwError, setPwError] = useState("");
+  const [pwSuccess, setPwSuccess] = useState("");
+
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
 
@@ -110,6 +128,52 @@ function ProfilComponent({ redirecTo = "/dashboard", isEmbedded = false }) {
     }
   };
 
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    setPwError("");
+    setPwSuccess("");
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      setPwError("Seluruh kolom password wajib diisi.");
+      return;
+    }
+
+    if (newPassword.trim().length < 6) {
+      setPwError("Password baru minimal 6 karakter.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPwError("Konfirmasi password baru tidak cocok.");
+      return;
+    }
+
+    if (newPassword === currentPassword) {
+      setPwError("Password baru harus berbeda dari password saat ini.");
+      return;
+    }
+
+    try {
+      setPwLoading(true);
+      const res = await ubahPasswordUser(user.id, {
+        currentPassword,
+        newPassword,
+        confirmPassword,
+      });
+      setPwSuccess(res.message || "Password berhasil diperbarui.");
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setShowCurrentPw(false);
+      setShowNewPw(false);
+      setShowConfirmPw(false);
+    } catch (err) {
+      setPwError(err.message || "Gagal memperbarui password.");
+    } finally {
+      setPwLoading(false);
+    }
+  };
+
   const fotoTampil = previewFoto
     ? previewFoto
     : fotoProfil
@@ -117,6 +181,7 @@ function ProfilComponent({ redirecTo = "/dashboard", isEmbedded = false }) {
       : null;
 
   const content = (
+    <div className="sdu-profile-stack">
     <div className="sdu-profile-card-container">
       {/* Cover Header */}
       <div className="sdu-profile-card-cover">
@@ -257,6 +322,124 @@ function ProfilComponent({ redirecTo = "/dashboard", isEmbedded = false }) {
           <span>{loading ? "Menyimpan Data..." : "Simpan Perubahan Profil"}</span>
         </button>
       </form>
+    </div>
+
+    {/* Card Keamanan & Ubah Password */}
+    <div className="sdu-profile-card-container sdu-security-card">
+      <div className="sdu-security-header">
+        <div className="sdu-security-icon-box">
+          <FontAwesomeIcon icon={faKey} />
+        </div>
+        <div>
+          <h3 className="sdu-security-title">Keamanan Akun & Ubah Password</h3>
+          <p className="sdu-security-sub">
+            Gunakan kombinasi minimal 6 karakter agar akun Anda tetap aman.
+          </p>
+        </div>
+      </div>
+
+      <form className="sdu-profile-edit-form" onSubmit={handleChangePassword}>
+        <div className="sdu-profile-field-group">
+          <label className="sdu-profile-label">
+            <FontAwesomeIcon icon={faLock} /> Password Saat Ini
+          </label>
+          <div className="sdu-password-input-wrap">
+            <input
+              type={showCurrentPw ? "text" : "password"}
+              className="sdu-profile-input has-toggle"
+              placeholder="Masukkan password Anda saat ini"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              className="sdu-pw-toggle-btn"
+              onClick={() => setShowCurrentPw((prev) => !prev)}
+              aria-label="Tampilkan password saat ini"
+            >
+              <FontAwesomeIcon icon={showCurrentPw ? faEyeSlash : faEye} />
+            </button>
+          </div>
+        </div>
+
+        <div className="sdu-profile-formal-grid">
+          <div className="sdu-profile-field-group">
+            <label className="sdu-profile-label">
+              <FontAwesomeIcon icon={faLock} /> Password Baru
+            </label>
+            <div className="sdu-password-input-wrap">
+              <input
+                type={showNewPw ? "text" : "password"}
+                className="sdu-profile-input has-toggle"
+                placeholder="Minimal 6 karakter"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                autoComplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                className="sdu-pw-toggle-btn"
+                onClick={() => setShowNewPw((prev) => !prev)}
+                aria-label="Tampilkan password baru"
+              >
+                <FontAwesomeIcon icon={showNewPw ? faEyeSlash : faEye} />
+              </button>
+            </div>
+          </div>
+
+          <div className="sdu-profile-field-group">
+            <label className="sdu-profile-label">
+              <FontAwesomeIcon icon={faLock} /> Konfirmasi Password Baru
+            </label>
+            <div className="sdu-password-input-wrap">
+              <input
+                type={showConfirmPw ? "text" : "password"}
+                className="sdu-profile-input has-toggle"
+                placeholder="Ulangi password baru"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                autoComplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                className="sdu-pw-toggle-btn"
+                onClick={() => setShowConfirmPw((prev) => !prev)}
+                aria-label="Tampilkan konfirmasi password baru"
+              >
+                <FontAwesomeIcon icon={showConfirmPw ? faEyeSlash : faEye} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {pwError && (
+          <div className="sdu-profile-alert-error">
+            <FontAwesomeIcon icon={faTriangleExclamation} />
+            <span>{pwError}</span>
+          </div>
+        )}
+
+        {pwSuccess && (
+          <div className="sdu-profile-alert-success">
+            <FontAwesomeIcon icon={faCheck} />
+            <span>{pwSuccess}</span>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          className="sdu-btn-save-password"
+          disabled={pwLoading}
+        >
+          <FontAwesomeIcon icon={faShieldHalved} />
+          <span>{pwLoading ? "Memperbarui Password..." : "Perbarui Password"}</span>
+        </button>
+      </form>
+    </div>
     </div>
   );
 

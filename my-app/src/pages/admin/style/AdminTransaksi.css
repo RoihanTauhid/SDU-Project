@@ -865,3 +865,60 @@
   text-decoration: none;
 }
 
+@media (max-width: 640px) {
+  .sdu-admin-header-chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+  .sdu-header-chip-box {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .sdu-chip-icon-wrap {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .sdu-chip-val {
+    font-size: 13.5px;
+  }
+  .sdu-admin-status-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sdu-kurir-detail-card,
+  .sdu-kurir-none-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .sdu-kurir-detail-card .k-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .sdu-kurir-assign-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .sdu-assign-k-right {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .sdu-admin-pagination-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .sdu-admin-header-chips {
+    grid-template-columns: 1fr;
+  }
+}
+

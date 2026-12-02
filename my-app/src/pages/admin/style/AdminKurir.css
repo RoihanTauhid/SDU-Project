@@ -819,3 +819,82 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+@media (max-width: 640px) {
+  .sdu-kurir-header-banner {
+    padding: 16px;
+  }
+  .sdu-kurir-title {
+    font-size: 18px;
+  }
+  .sdu-btn-add-kurir {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .sdu-kurir-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .sdu-kurir-stat-card {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .sdu-kurir-search-box {
+    min-width: 0;
+    width: 100%;
+  }
+  .sdu-kurir-filters-group {
+    width: 100%;
+  }
+  .sdu-filter-pill-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdu-filter-pill {
+    white-space: nowrap;
+  }
+  .sdu-select-kendaraan {
+    width: 100%;
+  }
+  .sdu-kurir-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .sdu-kcard {
+    padding: 16px;
+  }
+  .sdu-kcard-actions {
+    flex-wrap: wrap;
+  }
+  .sdu-action-btn {
+    min-height: 38px;
+  }
+  .sdu-kurir-modal-card,
+  .sdu-doc-preview-modal {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .sdu-doc-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdu-doc-tab {
+    white-space: nowrap;
+  }
+  .sdu-modal-actions {
+    flex-direction: column-reverse;
+  }
+  .sdu-btn-cancel,
+  .sdu-btn-submit {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .sdu-kurir-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

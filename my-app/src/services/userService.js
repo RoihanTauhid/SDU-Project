@@ -31,7 +31,7 @@ export async function uploadProfilUser(formData) {
   });
 
   if (!response.ok) {
-    throw new Error("Gagal mengambil data transaksi");
+    throw new Error("Gagal mengupload foto profil");
   }
 
   return response.json();
@@ -47,20 +47,37 @@ export async function ubahProfilUser(id, userData) {
   });
 
   if (!response.ok) {
-    throw new Error("Gagal mengambil data transaksi");
+    throw new Error("Gagal menyimpan perubahan profil");
   }
 
   return response.json();
 }
 
+export async function ubahPasswordUser(id, passwordData) {
+  const response = await fetch(`${API_URL}user/${id}/password`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(passwordData),
+  });
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.message || "Gagal memperbarui password");
+  }
+
+  return data;
+}
+
 // =================
 // AdminUser.jsx
 
-export async function getUserAdmin(setUsers) {
+export async function getUserAdmin() {
   const response = await fetch(`${API_URL}admin/user`);
 
   if (!response.ok) {
-    throw new Error("Gagal mengambil data transaksi");
+    throw new Error("Gagal mengambil data user");
   }
 
   return response.json();
