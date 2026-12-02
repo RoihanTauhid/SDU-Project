@@ -60,7 +60,12 @@ db.getConnection((err, connection) => {
   });
 
   // Migrasi role kurir & tabel kurir jika belum ada
-  db.query("ALTER TABLE user MODIFY COLUMN role ENUM('admin', 'user', 'kurir') NOT NULL;");
+  db.query(
+    "ALTER TABLE user MODIFY COLUMN role ENUM('admin', 'user', 'kurir') NOT NULL;",
+    (roleErr) => {
+      if (roleErr) console.log("[Migrasi] Info role user:", roleErr.message);
+    }
+  );
   db.query(`
     CREATE TABLE IF NOT EXISTS kurir (
       id INT AUTO_INCREMENT PRIMARY KEY,
@@ -79,11 +84,18 @@ db.getConnection((err, connection) => {
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
     );
-  `);
+  `, (kurirErr) => {
+    if (kurirErr) console.log("[Migrasi] Info tabel kurir:", kurirErr.message);
+  });
 
   db.query("SHOW COLUMNS FROM transaksi LIKE 'kurir_id'", (kColErr, kCols) => {
     if (!kColErr && kCols && kCols.length === 0) {
-      db.query("ALTER TABLE transaksi ADD COLUMN kurir_id INT NULL DEFAULT NULL AFTER user_id");
+      db.query(
+        "ALTER TABLE transaksi ADD COLUMN kurir_id INT NULL DEFAULT NULL AFTER user_id",
+        (addColErr) => {
+          if (addColErr) console.log("[Migrasi] Info kolom kurir_id:", addColErr.message);
+        }
+      );
     }
   });
 });
@@ -91,9 +103,29 @@ db.getConnection((err, connection) => {
 // --- Konfigurasi Redis In-Memory Cache ---
 const { createClient } = require("redis");
 
-const redisClient = createClient({
-  url: process.env.REDIS_URL || "redis://localhost:6379",
-});
+const buildRedisOptions = () => {
+  const options = {};
+
+  if (process.env.REDIS_URL) {
+    options.url = process.env.REDIS_URL;
+  } else {
+    options.socket = {
+      host: process.env.REDIS_HOST || "localhost",
+      port: process.env.REDIS_PORT ? Number(process.env.REDIS_PORT) : 6379,
+    };
+    if (process.env.REDIS_PASSWORD) {
+      options.password = process.env.REDIS_PASSWORD;
+    }
+  }
+
+  if (process.env.REDIS_DB !== undefined && process.env.REDIS_DB !== "") {
+    options.database = Number(process.env.REDIS_DB);
+  }
+
+  return options;
+};
+
+const redisClient = createClient(buildRedisOptions());
 
 let isRedisConnected = false;
 
@@ -104,7 +136,10 @@ redisClient.on("error", (err) => {
 });
 
 redisClient.on("connect", () => {
-  console.log("Redis Cache berhasil terhubung");
+  const dbIndex = process.env.REDIS_DB !== undefined && process.env.REDIS_DB !== ""
+    ? process.env.REDIS_DB
+    : "default";
+  console.log(`Redis Cache berhasil terhubung (DB ${dbIndex})`);
   isRedisConnected = true;
 });
 
@@ -146,7 +181,28 @@ const delCache = async (key) => {
   }
 };
 
-app.use(cors());
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",")
+      .map((origin) => origin.trim().replace(/\/+$/, ""))
+      .filter(Boolean)
+  : [];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Izinkan request tanpa header Origin (healthcheck/curl) atau mode lokal tanpa CORS_ORIGIN
+      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes("*")) {
+        return callback(null, true);
+      }
+      const normalizedOrigin = origin.replace(/\/+$/, "");
+      if (allowedOrigins.includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin ${origin} tidak diizinkan oleh CORS`));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 const storage = multer.diskStorage({
@@ -238,7 +294,28 @@ const uploadKurir = multer({
 app.use("/uploads", express.static("uploads"));
 
 app.get("/", (req, res) => {
-  res.send("Backend SDU Berjalan");
+  res.json({
+    status: "ok",
+    service: "SDU Backend API",
+    redis: isRedisConnected ? "connected" : "fallback",
+  });
+});
+
+app.get("/health", (req, res) => {
+  db.query("SELECT 1", (err) => {
+    if (err) {
+      return res.status(503).json({
+        status: "error",
+        database: "disconnected",
+        redis: isRedisConnected ? "connected" : "fallback",
+      });
+    }
+    res.json({
+      status: "ok",
+      database: "connected",
+      redis: isRedisConnected ? "connected" : "fallback",
+    });
+  });
 });
 
 app.post("/upload-foto", upload.single("foto"), (req, res) => {
