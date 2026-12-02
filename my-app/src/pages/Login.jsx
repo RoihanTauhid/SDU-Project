@@ -11,6 +11,7 @@ import {
   faRecycle,
   faClock,
   faCircleExclamation,
+  faArrowLeft,
 } from "@fortawesome/free-solid-svg-icons";
 import logo from "../assets/Logo.png";
 import { getLoginAuth } from "../services/authService";
@@ -123,8 +124,14 @@ function Login() {
       {/* ===== PANEL KANAN - FORM ===== */}
       <div className="auth-form-section">
         <form className="login-form" onSubmit={handleSubmit}>
-          <div className="form-icon-badge">
-            <FontAwesomeIcon icon={faRecycle} />
+          <div className="login-form-top-row">
+            <div className="form-icon-badge">
+              <FontAwesomeIcon icon={faRecycle} />
+            </div>
+            <Link to="/" className="sdu-back-home-btn">
+              <FontAwesomeIcon icon={faArrowLeft} />
+              <span>Kembali ke Beranda</span>
+            </Link>
           </div>
           <h1>Selamat Datang Kembali</h1>
           <p className="form-subtitle">
