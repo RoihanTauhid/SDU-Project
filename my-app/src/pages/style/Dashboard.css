@@ -562,9 +562,14 @@
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .sdu-table-wrapper {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -699,6 +704,8 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sdu-donut-widget {
@@ -707,6 +714,9 @@
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .sdu-badge-month {
@@ -716,6 +726,7 @@
   background: #f1f5f9;
   padding: 3px 8px;
   border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .sdu-donut-body {
@@ -759,26 +770,36 @@
   flex-direction: column;
   gap: 10px;
   flex-grow: 1;
+  min-width: 0;
 }
 
 .sdu-legend-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   font-size: 0.82rem;
   color: #334155;
+}
+
+.sdu-legend-row strong {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #0f172a;
 }
 
 .sdu-legend-left {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .sdu-legend-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 /* Eco Impact Card */
@@ -947,7 +968,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
   .sdu-dash-lower-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1063,6 +1084,17 @@
   .sdu-recent-orders-card {
     padding: 16px 14px;
     border-radius: 16px;
+  }
+  .sdu-donut-widget {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .sdu-donut-body {
+    gap: 16px;
+  }
+  .sdu-chart-container {
+    width: 112px;
+    height: 112px;
   }
 }
 
