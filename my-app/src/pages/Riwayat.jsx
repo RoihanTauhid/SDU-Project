@@ -8,7 +8,6 @@ import {
   faBoxOpen,
   faScaleBalanced,
   faWallet,
-  faClockRotateLeft,
   faLocationDot,
   faCalendarDays,
   faCheck,
@@ -298,9 +297,6 @@ function Riwayat() {
         {/* Header */}
         <div className="sdu-rw-header">
           <div>
-            <span className="sdu-rw-eyebrow">
-              <FontAwesomeIcon icon={faClockRotateLeft} /> RIWAYAT TRANSAKSI
-            </span>
             <h1 className="sdu-rw-title">Riwayat Setoran Sampah Anda</h1>
           </div>
 
