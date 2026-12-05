@@ -6,7 +6,7 @@
 .sdu-landing-page {
   background-color: #f8fafc;
   color: #0f172a;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .sdu-section-container {

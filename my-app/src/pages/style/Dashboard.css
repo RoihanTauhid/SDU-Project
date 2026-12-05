@@ -8,7 +8,7 @@
   min-height: calc(100vh - 72px);
   padding: 40px 0 70px 0;
   color: #0f172a;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .sdu-dashboard-container {
