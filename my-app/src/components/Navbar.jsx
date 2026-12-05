@@ -56,7 +56,7 @@ function Navbar() {
           </div>
           <div className="sdu-brand-text">
             <span className="sdu-brand-title">SDU</span>
-            <span className="sdu-brand-subtitle">SISTEM DAUR ULANG</span>
+            <span className="sdu-brand-subtitle">Sistem daur ulang</span>
           </div>
         </Link>
 
@@ -209,9 +209,10 @@ function Navbar() {
 
           {/* Mobile Hamburger Toggle */}
           <button
-            className="sdu-hamburger-btn"
+            className={`sdu-hamburger-btn ${mobileMenuOpen ? "open" : ""}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation"
+            aria-expanded={mobileMenuOpen}
           >
             <FontAwesomeIcon icon={mobileMenuOpen ? faXmark : faBars} />
           </button>
@@ -219,8 +220,11 @@ function Navbar() {
       </div>
 
       {/* ===== MOBILE DRAWER / MENU ===== */}
-      {mobileMenuOpen && (
-        <div className="sdu-mobile-menu">
+      <div
+        className={`sdu-mobile-menu ${mobileMenuOpen ? "open" : ""}`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <div className="sdu-mobile-menu-inner">
           {user ? (
             <>
               <NavLink
@@ -333,7 +337,7 @@ function Navbar() {
             )}
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

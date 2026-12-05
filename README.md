@@ -1,86 +1,115 @@
-# SDU (Sampah Daur Ulang)
+# SDU (Sistem Daur Ulang)
 
-> Platform Digital Pengelolaan & Penjemputan Sampah Daur Ulang Berbasis Insentif Ekonomi.
-
----
-
-## 📌 Overview
-
-SDU (Sampah Daur Ulang) adalah aplikasi web berbasis *full-stack* yang menjembatani warga, kurir penjemput, dan depo daur ulang dalam satu ekosistem terpadu. Aplikasi ini mentransformasikan pemilahan sampah anorganik rumah tangga menjadi insentif finansial langsung melalui sistem pemesanan penjemputan berbasis titik GPS, estimasi berat, penimbangan akurat, dan penerbitan slip/struk digital.
-
-Dengan dukungan peran multi-user (*Warga, Admin, Kurir*), SDU mempermudah warga mendaur ulang tanpa harus keluar rumah, membantu kurir menavigasi rute penjemputan secara efisien, serta menyediakan pusat kendali operasional bagi admin untuk memvalidasi transaksi, memantau armada, dan mengelola fluktuasi tarif sampah secara transparan.
+> Platform Digital Pengelolaan & Penjemputan Sampah Terpilah Berbasis Insentif Ekonomi.
 
 ---
 
-## ✨ Key Features
+## Ringkasan Proyek
 
-- **Portal Warga (User)**: Pengajuan penjemputan sampah interaktif dengan penentuan titik GPS (Leaflet Map), estimasi nilai tukar rupiah, pelacakan status jemput real-time, serta riwayat slip setoran digital.
-- **Pusat Kendali Admin**: Dashboard analitik & grafik setoran, verifikasi identitas (KTP) warga, penyesuaian tarif sampah dinamis beserta pencatatan log riwayat harga, serta dispatch penugasan kurir ke pesanan masuk.
-- **Portal Mobile Kurir**: Antarmuka responsif ramah seluler untuk kurir memantau daftar tugas aktif, membuka rute navigasi instan via Google Maps, komunikasi WhatsApp 1-klik ke warga, dan konfirmasi penyelesaian muatan.
-- **Performa & Keamanan**: Caching tarif harga sampah via Redis untuk respon data cepat, sistem autentikasi dan route guard berbasis role (*Admin, User, Kurir*), serta penanganan berkas multi-part (KTP, sampah, kendaraan).
+**SDU (Sistem Daur Ulang)** adalah aplikasi web *full-stack* yang menghubungkan warga, petugas kurir, dan admin pengelola depo dalam satu sistem terpadu. Warga dapat mengajukan penjemputan sampah anorganik terpilah langsung dari rumah melalui titik GPS peta interaktif, memantau status penjemputan, serta menerima bukti struk penimbangan digital.
 
----
-
-## 🛠 Tech Stack
-
-| Kategori | Teknologi | Fungsi & Peran |
-| :--- | :--- | :--- |
-| **Frontend** | React (Vite) | Antarmuka pengguna Single Page Application (SPA) yang cepat & responsif |
-| **Peta & Visual** | Leaflet & Chart.js | Penentuan koordinat titik jemput (GIS) & visualisasi grafik analitik |
-| **Backend** | Node.js (Express.js) | Penyedia RESTful API, logika bisnis, autentikasi, & upload berkas |
-| **Database** | MySQL 8.0 | Penyimpanan data relasional utama (pengguna, transaksi, tarif, kurir) |
-| **Cache Engine** | Redis | In-memory caching untuk optimalisasi kueri tarif harga sampah |
-| **DevOps** | Docker & Compose | Kontainerisasi multi-layanan untuk standarisasi lingkungan deploy |
-| **CI/CD** | GitHub Actions | Otomatisasi pengujian dependensi, linting, build test, & deployment |
+Aplikasi ini mendukung tiga peran pengguna (**Warga**, **Admin**, dan **Kurir**), dilengkapi verifikasi identitas KTP pendaftar oleh Admin, manajemen armada kurir, kalkulator tarif per 100 gram + insentif target bonus volume, serta pencatatan riwayat audit perubahan tarif.
 
 ---
 
-## 📁 Project Structure
+## Fitur Utama
+
+- **Portal Publik & Autentikasi**: Landing page informasi layanan dan statistik agregat, login multi-role (username atau nomor HP), serta registrasi warga formal (16 digit NIK, foto profil, dan foto KTP) dengan antrean verifikasi Admin.
+- **Portal Warga (`user`)**:
+  - Dashboard ringkasan saldo, tracking progres penjemputan aktif, grafik komposisi sampah (Chart.js), serta daftar tarif & panduan pilah.
+  - Pengajuan setor sampah 5 langkah dengan penentuan titik koordinat GPS (Leaflet Map + Geolocation), estimasi nilai tukar + progress target bonus, jadwal jemput Pagi/Sore, dan unggah foto bukti.
+  - Riwayat transaksi (filter status, pencarian, kategori, urut, tampilan tabel/kartu, pagination), arsip Struk Digital siap cetak (`window.print()`), serta kelola profil & ubah password.
+- **Panel Operasional Admin (`admin`)**:
+  - Dashboard KPI global, status alur penjemputan, daftar warga & transaksi terbaru, serta grafik bulanan dan komposisi komoditas.
+  - Verifikasi identitas & foto KTP pendaftar warga (`pending` / `verified` / `rejected`).
+  - Manajemen transaksi, penugasan kurir (dispatch), manajemen armada kurir CRUD + berkas dokumen, pengaturan master tarif & target bonus, serta audit log perubahan harga (ekspor CSV).
+- **Portal Mobile Kurir (`kurir`)**: Daftar tugas aktif & selesai, toggle status operasional (`tersedia` / `bertugas`), rute navigasi Google Maps, pesan WhatsApp ke warga, konfirmasi penyelesaian tugas, dan ubah password.
+- **Performa & Cache**: *In-memory caching* Redis untuk master tarif dan pengaturan target bonus dengan *fallback* otomatis ke MySQL.
+
+---
+
+## Tech Stack
+
+| Kategori | Teknologi | Peran |
+|---|---|---|
+| **Frontend** | React 19, Vite 8, React Router 7 | Single Page Application (SPA) responsif desktop & mobile |
+| **Peta & Grafik** | Leaflet (`react-leaflet`) & Chart.js | Penentuan titik jemput GPS & visualisasi data analitik |
+| **Backend** | Node.js 20, Express 5, Multer | REST API (43 endpoint), logika bisnis, & unggah berkas media |
+| **Database** | MySQL 8.0 (`mysql2`) | Penyimpanan data relasional (`user`, `kurir`, `transaksi`, `harga_sampah`, `log_harga`, `target_bonus`) |
+| **Cache** | Redis | Caching query tarif & target bonus + cache invalidation |
+| **Web Server & DevOps** | Nginx, Docker & Compose, GitHub Actions | Serving SPA produksi, kontainerisasi multi-layanan, & CI/CD |
+
+---
+
+## Struktur Direktori
 
 ```text
 Project_SDU/
-├── backend/                # REST API Express.js, routing, dan handler unggahan
-│   ├── uploads/            # Direktori penyimpanan media (KTP, foto sampah, kurir)
-│   ├── server.js           # Entry point server API & konfigurasi database
-│   └── package.json        # Dependensi dan script backend
-├── my-app/                 # Frontend React (Vite)
-│   ├── src/                # Komponen antarmuka, layout, & halaman aplikasi
-│   │   ├── pages/          # Halaman Warga, Admin, Kurir, dan Autentikasi
-│   │   └── services/       # Modul integrasi HTTP client (Fetch API)
-│   └── package.json        # Dependensi dan script frontend
-├── .github/workflows/      # Konfigurasi pipeline CI/CD GitHub Actions
-├── docker-compose.yml      # Orkestrasi kontainer (MySQL, Redis, Backend, Frontend)
-├── sdu_db.sql              # Skema awal dan data inisialisasi database MySQL
-└── README.md               # Dokumentasi utama proyek
+├── .agents/skills/frontend-design/   # Skill panduan desain frontend proyek
+├── .github/workflows/ci.yml          # Pipeline CI/CD GitHub Actions
+├── backend/
+│   ├── uploads/                      # Direktori media (ktp, kurir, profil, transaksi)
+│   ├── Dockerfile                    # Image produksi backend (Node 20 Alpine)
+│   ├── package.json                  # Dependensi & script backend
+│   └── server.js                     # Entry point REST API Express, MySQL pool, & Redis
+├── docs/
+│   ├── 01-PRD.md                     # Product Requirements Document
+│   ├── 02-DATABASE-DESIGN-ERD.md     # Desain Database & Entity Relationship Diagram
+│   └── 03-FRONTEND-BACKEND-ARCHITECTURE.md # Spesifikasi Arsitektur Frontend & Backend
+├── my-app/
+│   ├── public/favicon.svg            # Favicon SDU
+│   ├── src/
+│   │   ├── components/               # Navbar, MapPicker, ProfilComponent, Route Guards
+│   │   ├── config/api.js             # Konfigurasi terpusat VITE_API_URL & URL media
+│   │   ├── layouts/                  # UserLayout & AdminLayout
+│   │   ├── pages/                    # Halaman Publik, Warga, Admin, & Kurir
+│   │   ├── routes/AppRoutes.jsx      # Definisi routing aplikasi
+│   │   └── services/                 # Layer HTTP client (Fetch API)
+│   ├── Dockerfile                    # Multi-stage build React + Nginx Alpine
+│   ├── nginx.conf                    # Konfigurasi Nginx SPA routing & cache aset
+│   └── package.json                  # Dependensi & script frontend
+├── docker-compose.yml                # Orkestrasi layanan (db, redis, backend, frontend)
+├── sdu_db.sql                        # Dump skema & data awal MySQL 8.0
+└── README.md                         # Dokumentasi utama proyek
 ```
 
 ---
 
-## 🚀 Installation & Setup
+## Dokumentasi Teknis Lengkap
+
+Dokumentasi hasil *reverse engineering* tersedia di folder `docs/`:
+- [Product Requirements Document (PRD)](./docs/01-PRD.md)
+- [Database Design & ERD](./docs/02-DATABASE-DESIGN-ERD.md)
+- [Frontend & Backend Architecture](./docs/03-FRONTEND-BACKEND-ARCHITECTURE.md)
+
+---
+
+## Instalasi & Menjalankan Aplikasi
 
 ### Prasyarat
 - [Node.js](https://nodejs.org/) v20+ dan npm
-- [MySQL](https://www.mysql.com/) v8.0 & [Redis](https://redis.io/) (atau [Docker Desktop](https://www.docker.com/))
+- [MySQL](https://www.mysql.com/) v8.0 & [Redis](https://redis.io/) (opsional untuk mode lokal tanpa Docker), atau [Docker Desktop](https://www.docker.com/)
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/RoiiHan/SDU-Project.git
+git clone https://github.com/RoihanTauhid/SDU-Project.git
 cd SDU-Project
 ```
 
-### 2. Opsi A: Menjalankan dengan Docker (Rekomendasi)
-Jalankan seluruh layanan (Database, Redis, Backend, dan Frontend) dalam satu perintah:
+### 2. Opsi A: Menjalankan dengan Docker Compose
+Menjalankan MySQL `8.0`, Redis, Backend Express, dan Frontend Nginx sekaligus:
 ```bash
 docker compose up -d --build
 ```
-Layanan dapat diakses di:
-- **Frontend**: `http://localhost:8080` (atau port yang dipetakan)
+Akses layanan lokal:
+- **Frontend**: `http://localhost:8080`
 - **Backend API**: `http://localhost:5001`
+- **MySQL Host Port**: `3307` (dipetakan ke port container `3306`, otomatis mengimpor `sdu_db.sql`)
 
 ### 3. Opsi B: Menjalankan Secara Lokal (Development)
 
-**A. Setup Backend**:
-1. Masuk ke folder backend dan pasang dependensi:
+**A. Setup Backend**
+1. Masuk ke folder `backend/` dan pasang dependensi:
    ```bash
    cd backend
    npm install
@@ -93,29 +122,36 @@ Layanan dapat diakses di:
    DB_USER=root
    DB_PASSWORD=
    DB_NAME=sdu_db
+   REDIS_HOST=localhost
+   REDIS_PORT=6379
+   CORS_ORIGIN=http://localhost:5173
    ```
-3. Impor database dari file `sdu_db.sql` ke server MySQL lokal Anda.
-4. Jalankan backend:
+3. Buat database `sdu_db` di MySQL lokal lalu impor `sdu_db.sql`.
+4. Jalankan server backend:
    ```bash
    npm run dev
    ```
 
-**B. Setup Frontend**:
-1. Buka terminal baru dan masuk ke folder frontend:
+**B. Setup Frontend**
+1. Masuk ke folder `my-app/` dan pasang dependensi:
    ```bash
    cd my-app
    npm install
    ```
-2. Jalankan aplikasi:
+2. Pastikan file `my-app/.env` berisi URL backend lokal:
+   ```env
+   VITE_API_URL=http://localhost:5001/
+   ```
+3. Jalankan dev server Vite:
    ```bash
    npm run dev
    ```
-3. Buka browser di `http://localhost:5173/`.
+4. Buka browser di `http://localhost:5173/`.
 
 ---
 
-## 👤 Author
+## Author
 
 - **Roihan Tauhid**
-  - GitHub: [@RoiiHan](https://github.com/RoiiHan)
+  - GitHub: [@RoihanTauhid](https://github.com/RoihanTauhid)
   - Email: roihanntauhidd@gmail.com

@@ -148,7 +148,7 @@ function AdminUser() {
           <FontAwesomeIcon icon={faUserCheck} />
         </div>
         <div className="sdu-chip-text-wrap">
-          <span className="sdu-chip-sub">TERVERIFIKASI</span>
+          <span className="sdu-chip-sub">Terverifikasi</span>
           <span className="sdu-chip-val green">{stats.verifiedUsers} Warga</span>
         </div>
       </div>
@@ -159,7 +159,7 @@ function AdminUser() {
             <FontAwesomeIcon icon={faUserClock} />
           </div>
           <div className="sdu-chip-text-wrap">
-            <span className="sdu-chip-sub">PERLU VERIFIKASI KTP</span>
+            <span className="sdu-chip-sub">Perlu verifikasi KTP</span>
             <span className="sdu-chip-val amber">{stats.pendingUsers} Pendaftar</span>
           </div>
         </div>
@@ -169,8 +169,7 @@ function AdminUser() {
 
   return (
     <AdminLayout
-      eyebrow="DATABASE & VERIFIKASI KTP WARGA • SDU Security"
-      title="Kelola & Verifikasi Data Warga"
+      title="Kelola dan verifikasi data warga"
       subtitle="Periksa kesesuaian identitas formal dan foto KTP pendaftar baru sebelum menyetujui akses login dan transaksi."
       rightActions={headerRight}
     >

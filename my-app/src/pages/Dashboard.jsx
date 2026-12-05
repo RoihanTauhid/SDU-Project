@@ -157,13 +157,11 @@ function Dashboard() {
         ======================================================== */}
         <div className="sdu-dash-header">
           <div className="sdu-dash-header-left">
-            <span className="sdu-user-status-pill">● WARGA AKTIF TERDAFTAR</span>
             <h1 className="sdu-dash-greeting">
-              Halo, {user.nama || "Warga SDU"} 👋
+              Halo, {user.nama || "Warga SDU"}
             </h1>
             <p className="sdu-dash-subtitle">
-              Ringkasan saldo daur ulang dan status penjemputan sampah lingkungan
-              Anda hari ini.
+              Ringkasan saldo daur ulang dan status penjemputan sampah Anda hari ini.
             </p>
           </div>
 
@@ -221,7 +219,7 @@ function Dashboard() {
               <div className="sdu-track-right">
                 <div className="sdu-eta-box">
                   <span className="sdu-eta-label">
-                    {activeTrx.nama_kurir ? `KURIR: ${activeTrx.nama_kurir}` : "ESTIMASI TIBA"}
+                    {activeTrx.nama_kurir ? `Kurir: ${activeTrx.nama_kurir}` : "Estimasi tiba"}
                   </span>
                   <strong className="sdu-eta-time">
                     {activeTrx.status === "Dijemput"
@@ -312,7 +310,7 @@ function Dashboard() {
           {/* Card 1: Total Pendapatan */}
           <div className="sdu-kpi-card">
             <div className="sdu-kpi-top">
-              <span className="sdu-kpi-label">TOTAL PENDAPATAN TERKUMPUL</span>
+              <span className="sdu-kpi-label">Total pendapatan terkumpul</span>
               <div className="sdu-kpi-icon-box blue">
                 <FontAwesomeIcon icon={faWallet} />
               </div>
@@ -321,30 +319,30 @@ function Dashboard() {
               Rp {(Number(dashboardData.totalPendapatan) || 0).toLocaleString("id-ID")}
             </h2>
             <div className="sdu-kpi-tags">
-              <span className="sdu-kpi-tag-pill green">✓ Cair Langsung</span>
-              <span className="sdu-kpi-tag-sub">Bank & Gopay</span>
+              <span className="sdu-kpi-tag-pill green">Cair langsung</span>
+              <span className="sdu-kpi-tag-sub">Tunai atau transfer</span>
             </div>
           </div>
 
           {/* Card 2: Total Sampah */}
           <div className="sdu-kpi-card">
             <div className="sdu-kpi-top">
-              <span className="sdu-kpi-label">TOTAL SAMPAH TERPILAH</span>
+              <span className="sdu-kpi-label">Total sampah terpilah</span>
               <div className="sdu-kpi-icon-box green">
                 <FontAwesomeIcon icon={faScaleBalanced} />
               </div>
             </div>
             <h2 className="sdu-kpi-number">{totalKg} Kg</h2>
             <div className="sdu-kpi-tags">
-              <span className="sdu-kpi-tag-pill">100% didaur ulang</span>
-              <span className="sdu-kpi-tag-sub">≈ {(Number(totalKg) * 0.2).toFixed(1)} kg CO2 ditahan</span>
+              <span className="sdu-kpi-tag-pill">Terpilah bersih</span>
+              <span className="sdu-kpi-tag-sub">Estimasi {(Number(totalKg) * 0.2).toFixed(1)} kg CO2 ditahan</span>
             </div>
           </div>
 
           {/* Card 3: Total Penjemputan */}
           <div className="sdu-kpi-card">
             <div className="sdu-kpi-top">
-              <span className="sdu-kpi-label">TOTAL PENJEMPUTAN</span>
+              <span className="sdu-kpi-label">Total penjemputan</span>
               <div className="sdu-kpi-icon-box amber">
                 <FontAwesomeIcon icon={faCalendarCheck} />
               </div>
@@ -353,8 +351,8 @@ function Dashboard() {
               {dashboardData.totalTransaksi || 0} Transaksi
             </h2>
             <div className="sdu-kpi-tags">
-              <span className="sdu-kpi-tag-pill green">+3 bulan ini</span>
-              <span className="sdu-kpi-tag-sub">Tingkat sukses 100%</span>
+              <span className="sdu-kpi-tag-pill green">Riwayat aktif</span>
+              <span className="sdu-kpi-tag-sub">Siap dijemput ke alamat</span>
             </div>
           </div>
         </div>
@@ -460,12 +458,12 @@ function Dashboard() {
               <table className="sdu-modern-table">
                 <thead>
                   <tr>
-                    <th>TRANSAKSI</th>
-                    <th>KATEGORI</th>
-                    <th>BERAT</th>
-                    <th>NOMINAL</th>
-                    <th>STATUS</th>
-                    <th>AKSI</th>
+                    <th>Transaksi</th>
+                    <th>Kategori</th>
+                    <th>Berat</th>
+                    <th>Nominal</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -599,7 +597,7 @@ function Dashboard() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sdu-modal-header">
-              <h3>Daftar Tarif Sampah Daur Ulang Terupdate</h3>
+              <h3>Daftar Tarif Sistem Daur Ulang Terupdate</h3>
               <button
                 className="sdu-modal-close"
                 onClick={() => setShowTarifModal(false)}

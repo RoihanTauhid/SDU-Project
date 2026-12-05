@@ -7,7 +7,7 @@
   background: #f8fafc;
   display: flex;
   flex-direction: column;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .sdu-struk-main {
@@ -204,11 +204,9 @@
 .sdu-struk-table th {
   padding: 16px 20px;
   background: #f8fafc;
-  font-size: 0.76rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
   border-bottom: 1px solid #e2e8f0;
 }
 
@@ -401,11 +399,10 @@
 .sdu-slip-table th {
   padding: 8px 10px;
   background: #f1f5f9;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
   border-bottom: 1px solid #cbd5e1;
-  text-transform: uppercase;
 }
 
 .sdu-slip-table td {

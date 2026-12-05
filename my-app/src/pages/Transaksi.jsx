@@ -84,35 +84,35 @@ function Transaksi() {
   const stepperItems = [
     {
       num: 1,
-      tag: "LANGKAH 1",
-      title: "Pilih Sampah",
+      tag: "Langkah 1",
+      title: "Pilih sampah",
       isDone: isStep1Done,
       isActive: activeStep === 1 && !isStep1Done,
     },
     {
       num: 2,
-      tag: "LANGKAH 2",
-      title: "Masukkan Berat",
+      tag: "Langkah 2",
+      title: "Masukkan berat",
       isDone: isStep2Done,
       isActive: activeStep === 2 && !isStep2Done,
     },
     {
       num: 3,
-      tag: "LANGKAH 3",
-      title: "Titik Peta",
+      tag: "Langkah 3",
+      title: "Titik peta",
       isDone: isStep3Done,
       isActive: activeStep === 3 && !isStep3Done,
     },
     {
       num: 4,
-      tag: "LANGKAH 4",
-      title: "Foto Sampah",
+      tag: "Langkah 4",
+      title: "Foto sampah",
       isDone: isStep4Done,
       isActive: activeStep === 4 && !isStep4Done,
     },
     {
       num: 5,
-      tag: "LANGKAH 5",
+      tag: "Langkah 5",
       title: "Konfirmasi",
       isDone: isStep5Done,
       isActive: activeStep === 5 && !isStep5Done,
@@ -287,17 +287,14 @@ function Transaksi() {
         ======================================================== */}
         <div className="sdu-tx-header">
           <div>
-            <span className="sdu-tx-eyebrow">
-              LAYANAN JEMPUT DAUR ULANG MANDIRI
-            </span>
             <h1 className="sdu-tx-title">
-              Pengajuan Penjemputan Sampah Daur Ulang
+              Pengajuan penjemputan Sistem Daur Ulang
             </h1>
           </div>
 
           <div className="sdu-tx-guarantee-badge">
             <FontAwesomeIcon icon={faShieldHalved} />
-            <span>Gratis Biaya Jemput & Payout Instan</span>
+            <span>Gratis biaya jemput, tanpa potongan</span>
           </div>
         </div>
 
@@ -326,9 +323,9 @@ function Transaksi() {
                   }`}
                 >
                   {st.isDone
-                    ? "SELESAI"
+                    ? "Selesai"
                     : st.isActive
-                    ? "AKTIF"
+                    ? "Aktif"
                     : st.tag}
                 </span>
                 <strong>{st.title}</strong>
@@ -347,10 +344,9 @@ function Transaksi() {
             <div className="sdu-card-section">
               <div className="sdu-section-title-bar">
                 <div>
-                  <span className="sdu-card-eyebrow">KATEGORI MATERIAL</span>
-                  <h3>Pilih Jenis Sampah</h3>
+                  <h3>Pilih jenis sampah</h3>
                 </div>
-                <span className="sdu-selected-count-tag">1 Terpilih</span>
+                <span className="sdu-selected-count-tag">1 terpilih</span>
               </div>
 
               <div className="sdu-cat-selector-grid">
@@ -400,10 +396,9 @@ function Transaksi() {
             <div className="sdu-card-section">
               <div className="sdu-section-title-bar">
                 <div>
-                  <span className="sdu-card-eyebrow">PERKIRAAN MASSA</span>
-                  <h3>Estimasi Berat</h3>
+                  <h3>Estimasi berat</h3>
                 </div>
-                <span className="sdu-min-tag">Min. Penjemputan 2.0 Kg</span>
+                <span className="sdu-min-tag">Minimal 2.0 Kg</span>
               </div>
 
               {/* Number Stepper Counter */}
@@ -455,7 +450,7 @@ function Transaksi() {
                     </span>
                     <strong className={isTargetBonusAchieved ? "bonus-active-text" : ""}>
                       {isTargetBonusAchieved
-                        ? `🎉 Bonus +Rp ${nominalBonus.toLocaleString("id-ID")} Terbuka!`
+                        ? `Bonus +Rp ${nominalBonus.toLocaleString("id-ID")} terbuka`
                         : `+Rp ${nominalBonus.toLocaleString("id-ID")} di ${minBeratBonus} Kg`}
                     </strong>
                   </div>
@@ -488,7 +483,7 @@ function Transaksi() {
                     <FontAwesomeIcon icon={faWallet} />
                   </div>
                   <div>
-                    <span className="sdu-income-label">ESTIMASI TOTAL PENCAIRAN</span>
+                    <span className="sdu-income-label">Estimasi total pencairan</span>
                     <h2 className="sdu-income-val">
                       Rp {totalharga.toLocaleString("id-ID")}
                     </h2>
@@ -516,8 +511,7 @@ function Transaksi() {
             <div className="sdu-card-section">
               <div className="sdu-section-title-bar">
                 <div>
-                  <span className="sdu-card-eyebrow">DETAIL KONDISI</span>
-                  <h3>Keterangan & Foto Material</h3>
+                  <h3>Keterangan dan foto material</h3>
                 </div>
               </div>
 
@@ -595,10 +589,9 @@ function Transaksi() {
             <div className="sdu-card-section">
               <div className="sdu-section-title-bar">
                 <div>
-                  <span className="sdu-card-eyebrow">LOKASI KURIR</span>
-                  <h3>Titik Penjemputan</h3>
+                  <h3>Titik penjemputan</h3>
                 </div>
-                <span className="sdu-gps-live-badge">● GPS Aktif</span>
+                <span className="sdu-gps-live-badge">GPS aktif</span>
               </div>
 
               <div className="sdu-form-group">
@@ -678,7 +671,7 @@ function Transaksi() {
               </button>
 
               <p className="sdu-submit-subnote">
-                <FontAwesomeIcon icon={faShieldHalved} /> Gratis armada • Tanpa potongan timbangan
+                <FontAwesomeIcon icon={faShieldHalved} /> Gratis armada jemput, tanpa potongan timbangan
               </p>
             </div>
 
@@ -714,10 +707,7 @@ function Transaksi() {
             {/* Modal Header */}
             <div className="sdu-confirm-header">
               <div className="sdu-confirm-title-group">
-                <span className="sdu-confirm-eyebrow">
-                  <FontAwesomeIcon icon={faShieldHalved} /> KONFIRMASI PENJEMPUTAN
-                </span>
-                <h3>Rincian Pengajuan Penjemputan</h3>
+                <h3>Rincian pengajuan penjemputan</h3>
               </div>
               <button
                 type="button"
@@ -748,18 +738,18 @@ function Transaksi() {
                     {CATEGORY_ITEMS.find((c) => c.key === kategori)?.name || kategori}
                   </div>
                   <div className="sdu-confirm-price-row">
-                    <span className="sdu-confirm-lbl">ESTIMASI TOTAL TEBUSAN</span>
+                    <span className="sdu-confirm-lbl">Estimasi total tebusan</span>
                     <strong className="sdu-confirm-price-val">
                       Rp {totalharga.toLocaleString("id-ID")}
                     </strong>
                   </div>
                   <div className="sdu-confirm-rate-sub">
                     <span>
-                      Dasar: Rp {baseTotalHarga.toLocaleString("id-ID")} ({beratKg} Kg • Rp {harga100gr}/100gr)
+                      Dasar: Rp {baseTotalHarga.toLocaleString("id-ID")} ({beratKg} Kg, Rp {harga100gr}/100gr)
                     </span>
                     {bonusDiterima > 0 && (
                       <span className="sdu-confirm-bonus-sub" style={{ color: "#10b981", fontWeight: 700, marginLeft: "6px" }}>
-                        • Bonus Target: +Rp {bonusDiterima.toLocaleString("id-ID")} (bonus target)
+                        + Bonus target: Rp {bonusDiterima.toLocaleString("id-ID")}
                       </span>
                     )}
                   </div>

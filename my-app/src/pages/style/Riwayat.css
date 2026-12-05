@@ -124,11 +124,9 @@
 
 .sdu-rw-sum-label {
   display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   margin-bottom: 2px;
 }
 
@@ -674,13 +672,12 @@
 }
 
 .sdu-metric-label {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: #64748b;
   display: flex;
   align-items: center;
   gap: 4px;
-  text-transform: uppercase;
 }
 
 .sdu-metric-val {
@@ -787,11 +784,9 @@
 .sdu-rw-table th {
   padding: 14px 18px;
   background: #f8fafc;
-  font-size: 0.74rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
   border-bottom: 1px solid #e2e8f0;
   white-space: nowrap;
 }
@@ -1046,10 +1041,9 @@
 
 .sdu-slip-lbl {
   display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: #64748b;
-  text-transform: uppercase;
 }
 
 .sdu-slip-code {
@@ -1080,10 +1074,9 @@
 }
 
 .sdu-slip-info-row span {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: #64748b;
-  text-transform: uppercase;
 }
 
 .sdu-slip-info-row strong {
@@ -1441,11 +1434,10 @@
 
 .sdu-photo-caption {
   display: block;
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
   margin-bottom: 8px;
-  text-transform: uppercase;
 }
 
 .sdu-popup-photo-img {
@@ -1478,11 +1470,9 @@
 }
 
 .sdu-tile-lbl {
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .sdu-tile-val {
@@ -1510,10 +1500,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: #006241;
-  text-transform: uppercase;
 }
 
 .sdu-addr-main {

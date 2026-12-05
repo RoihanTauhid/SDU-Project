@@ -1155,10 +1155,10 @@
   color: #006241;
   border: 1px solid #a7f3d0;
   border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.74rem;
+  font-weight: 700;
   padding: 2px 8px;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .sdu-confirm-price-row {
@@ -1207,11 +1207,9 @@
 }
 
 .sdu-confirm-item-lbl {
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   display: flex;
   align-items: center;
   gap: 5px;

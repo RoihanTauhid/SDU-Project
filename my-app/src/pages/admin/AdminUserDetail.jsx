@@ -167,11 +167,10 @@ function AdminUserDetail() {
 
   return (
     <AdminLayout
-      eyebrow="VERIFIKASI KTP & AUDIT DATA WARGA"
       title={user.nama}
       subtitle={`Username: ${
         user.username ? "@" + user.username : "-"
-      } • No. WhatsApp: ${user.no_hp}`}
+      }, WhatsApp: ${user.no_hp}`}
       rightActions={backButton}
     >
       <div className="sdu-admin-user-detail-body">
@@ -415,19 +414,19 @@ function AdminUserDetail() {
         {/* 3 Metric Cards */}
         <div className="sdu-user-stats-summary-grid">
           <div className="sdu-user-stat-card">
-            <span className="sdu-stat-sub">TOTAL SETORAN PENJEMPUTAN</span>
+            <span className="sdu-stat-sub">Total setoran penjemputan</span>
             <strong className="sdu-stat-val">
               {user.totalTransaksi || 0} Kali
             </strong>
           </div>
 
           <div className="sdu-user-stat-card">
-            <span className="sdu-stat-sub">AKUMULASI BOBOT SAMPAH</span>
+            <span className="sdu-stat-sub">Akumulasi bobot sampah</span>
             <strong className="sdu-stat-val green">{beratKg} Kg</strong>
           </div>
 
           <div className="sdu-user-stat-card">
-            <span className="sdu-stat-sub">TOTAL DANA DICAIRKAN</span>
+            <span className="sdu-stat-sub">Total dana dicairkan</span>
             <strong className="sdu-stat-val blue">Rp {nominalRp}</strong>
           </div>
         </div>
@@ -554,7 +553,7 @@ function AdminUserDetail() {
           >
             <div className="sdu-ktp-lightbox-bar">
               <span>
-                Pemeriksaan Foto KTP — <strong>{user.nama}</strong> (NIK:{" "}
+                Pemeriksaan Foto KTP: <strong>{user.nama}</strong> (NIK:{" "}
                 {user.nik || "-"})
               </span>
               <button

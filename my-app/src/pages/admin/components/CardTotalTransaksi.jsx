@@ -22,7 +22,7 @@ function CardTotalTransaksi({ dashboard }) {
       {/* 1. Total Transaksi */}
       <div className="sdu-admin-kpi-card green">
         <div className="sdu-kpi-top">
-          <span className="sdu-kpi-label">TOTAL TRANSAKSI</span>
+          <span className="sdu-kpi-label">Total transaksi</span>
           <div className="sdu-kpi-icon-wrap green">
             <FontAwesomeIcon icon={faReceipt} />
           </div>
@@ -30,46 +30,46 @@ function CardTotalTransaksi({ dashboard }) {
         <div className="sdu-kpi-main">
           <strong className="sdu-kpi-value">{dashboard.totalTransaksi || 0}</strong>
           <span className="sdu-kpi-badge green">
-            <FontAwesomeIcon icon={faArrowTrendUp} /> Transaksi Sukses
+            <FontAwesomeIcon icon={faArrowTrendUp} /> Transaksi terdata
           </span>
         </div>
-        <span className="sdu-kpi-sub">Total siklus penjemputan selesai & berjalan</span>
+        <span className="sdu-kpi-sub">Total siklus penjemputan selesai dan berjalan</span>
       </div>
 
       {/* 2. Total User Warga */}
       <div className="sdu-admin-kpi-card blue">
         <div className="sdu-kpi-top">
-          <span className="sdu-kpi-label">WARGA TERDAFTAR</span>
+          <span className="sdu-kpi-label">Warga terdaftar</span>
           <div className="sdu-kpi-icon-wrap blue">
             <FontAwesomeIcon icon={faUsers} />
           </div>
         </div>
         <div className="sdu-kpi-main">
           <strong className="sdu-kpi-value">{dashboard.totalUser || 0}</strong>
-          <span className="sdu-kpi-badge blue">Mitra Rumah Tangga</span>
+          <span className="sdu-kpi-badge blue">Mitra rumah tangga</span>
         </div>
-        <span className="sdu-kpi-sub">Akun warga aktif dalam radius depo</span>
+        <span className="sdu-kpi-sub">Akun warga terverifikasi di depo</span>
       </div>
 
       {/* 3. Total Sampah Terpilah (Kg) */}
       <div className="sdu-admin-kpi-card amber">
         <div className="sdu-kpi-top">
-          <span className="sdu-kpi-label">TOTAL BOBOT TERKUMPUL</span>
+          <span className="sdu-kpi-label">Total bobot terkumpul</span>
           <div className="sdu-kpi-icon-wrap amber">
             <FontAwesomeIcon icon={faScaleBalanced} />
           </div>
         </div>
         <div className="sdu-kpi-main">
           <strong className="sdu-kpi-value">{beratKg} <span className="sdu-unit">Kg</span></strong>
-          <span className="sdu-kpi-badge amber">100% Didaur Ulang</span>
+          <span className="sdu-kpi-badge amber">Material terpilah</span>
         </div>
-        <span className="sdu-kpi-sub">Material bersih siap kirim ke pabrik mitra</span>
+        <span className="sdu-kpi-sub">Material bersih siap kirim ke mitra daur ulang</span>
       </div>
 
       {/* 4. Total Dana Tersalurkan */}
       <div className="sdu-admin-kpi-card forest">
         <div className="sdu-kpi-top">
-          <span className="sdu-kpi-label">TOTAL DANA DISALURKAN</span>
+          <span className="sdu-kpi-label">Total dana disalurkan</span>
           <div className="sdu-kpi-icon-wrap forest">
             <FontAwesomeIcon icon={faWallet} />
           </div>
@@ -78,9 +78,9 @@ function CardTotalTransaksi({ dashboard }) {
           <strong className="sdu-kpi-value">
             <span className="sdu-prefix">Rp</span> {totalRp}
           </strong>
-          <span className="sdu-kpi-badge forest">Payout Instan Warga</span>
+          <span className="sdu-kpi-badge forest">Pencairan warga</span>
         </div>
-        <span className="sdu-kpi-sub">Hak ekonomi warga terbayar tuntas via depo</span>
+        <span className="sdu-kpi-sub">Total tebusan warga terbayar lewat depo</span>
       </div>
     </div>
   );

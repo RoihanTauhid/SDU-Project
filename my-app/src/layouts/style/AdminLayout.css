@@ -5,8 +5,10 @@
 
 .sdu-admin-wrapper {
   display: flex;
-  min-height: 100vh;
-  background-color: #f8fafc;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #f4f7f5;
   color: #0f172a;
 }
 
@@ -15,20 +17,19 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 /* ============================================================
-   TOP MICRO-BAR (Match Image 4 & 5)
+   TOP MICRO-BAR
 ============================================================ */
 .sdu-admin-top-microbar {
-  position: sticky;
-  top: 0;
+  flex-shrink: 0;
   z-index: 900;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+  background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
-  padding: 10px 32px;
+  padding: 10px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -53,7 +54,7 @@
 }
 
 .sdu-tag-badge.brand {
-  background: #0f172a;
+  background: #006241;
   color: #ffffff;
 }
 
@@ -64,16 +65,16 @@
 }
 
 .sdu-tag-badge.active-live {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+  background: #e6f4ea;
+  color: #006241;
+  border: 1px solid #a7d7b5;
 }
 
 .sdu-live-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
+  background: #006241;
 }
 
 /* Right Actions */
@@ -171,7 +172,7 @@
   max-height: 34px !important;
   border-radius: 50% !important;
   object-fit: cover !important;
-  border: 2px solid #10b981 !important;
+  border: 2px solid #006241 !important;
   display: block !important;
   flex-shrink: 0 !important;
 }
@@ -180,16 +181,19 @@
    ADMIN PAGE BODY & HEADER ROW
 ============================================================ */
 .sdu-admin-page-body {
-  padding: 32px 36px 60px 36px;
+  padding: 20px 28px 28px 28px;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .sdu-admin-header-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 24px;
-  margin-bottom: 26px;
+  gap: 20px;
+  margin-bottom: 18px;
 }
 
 .sdu-admin-header-left {
@@ -217,17 +221,17 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: #0f172a;
+  background: #006241;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .sdu-admin-main-title {
-  font-size: 2.1rem;
-  font-weight: 800;
+  font-size: 1.75rem;
+  font-weight: 700;
   color: #0f172a;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -251,11 +255,18 @@
 @media (max-width: 900px) {
   .sdu-admin-wrapper {
     flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
   }
   .sdu-admin-main-container {
     width: 100%;
+    height: auto;
+    overflow: visible;
   }
   .sdu-admin-top-microbar {
+    position: sticky;
+    top: 56px;
     padding: 10px 14px;
     gap: 10px;
     flex-wrap: wrap;
@@ -265,6 +276,7 @@
   }
   .sdu-admin-page-body {
     padding: 18px 14px 48px 14px;
+    overflow: visible;
   }
   .sdu-admin-header-row {
     flex-direction: column;

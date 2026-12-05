@@ -173,7 +173,7 @@ function Register() {
   };
 
   return (
-    <div className="auth-page">
+    <div className="auth-page register-page">
       {/* ===== PANEL KIRI - BRANDING ===== */}
       <div className="auth-branding">
         <div className="branding-blob branding-blob-1" />
@@ -185,7 +185,7 @@ function Register() {
           </div>
           <h2>SDU</h2>
           <p className="branding-tagline">
-            Sistem Daur Ulang Digital — Terpercaya, Transparan & Terverifikasi
+            Layanan jemput sampah terpilah yang transparan dan terverifikasi KTP.
           </p>
 
           <div className="branding-quote">

@@ -25,10 +25,10 @@ function AdminLayout({ icon, eyebrow, title, subtitle, rightActions, children })
         ======================================================== */}
         <header className="sdu-admin-top-microbar">
           <div className="sdu-topbar-left-tags">
-            <span className="sdu-tag-badge brand">SDU ADMIN</span>
-            <span className="sdu-tag-badge neutral">Operasional Depo</span>
+            <span className="sdu-tag-badge brand">SDU Admin</span>
+            <span className="sdu-tag-badge neutral">Operasional depo</span>
             <span className="sdu-tag-badge active-live">
-              <span className="sdu-live-dot" /> Sistem Operasional Aktif (Depo Pusat)
+              <span className="sdu-live-dot" /> Depo pusat aktif
             </span>
           </div>
 
@@ -77,12 +77,9 @@ function AdminLayout({ icon, eyebrow, title, subtitle, rightActions, children })
             PAGE HEADER (IF PROVIDED)
         ======================================================== */}
         <div className="sdu-admin-page-body">
-          {(eyebrow || title) && (
+          {title && (
             <div className="sdu-admin-header-row">
               <div className="sdu-admin-header-left">
-                {eyebrow && (
-                  <span className="sdu-admin-header-eyebrow">{eyebrow}</span>
-                )}
                 <div className="sdu-admin-title-group">
                   {icon && (
                     <div className="sdu-admin-header-icon-box">

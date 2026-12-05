@@ -38,7 +38,7 @@ const TransaksiTerbaru = ({ transactions = [] }) => {
                   <div className="sdu-recent-item-main">
                     <strong className="sdu-item-name">{item.nama || "Warga SDU"}</strong>
                     <span className="sdu-item-cat">
-                      {item.kategori} • {beratKg} Kg
+                      {item.kategori}, {beratKg} Kg
                     </span>
                   </div>
                 </div>

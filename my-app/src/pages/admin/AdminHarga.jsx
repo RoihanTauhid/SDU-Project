@@ -242,8 +242,7 @@ function AdminHarga() {
 
   return (
     <AdminLayout
-      eyebrow="MASTER DATA FINANCIAL • Real-Time Calculation Engine"
-      title="Kelola Master Tarif Pembelian Sampah"
+      title="Kelola master tarif pembelian sampah"
       subtitle={latestSubtitle}
       rightActions={headerRightButtons}
     >
@@ -275,11 +274,11 @@ function AdminHarga() {
 
           <div className="sdu-rules-banner-right-chips">
             <div className="sdu-rules-spec-chip">
-              <span className="sdu-spec-label">TOLERANSI TIMBANG</span>
+              <span className="sdu-spec-label">Toleransi timbang</span>
               <strong className="sdu-spec-val">± 5 Gr</strong>
             </div>
             <div className="sdu-rules-spec-chip">
-              <span className="sdu-spec-label">SINKRONISASI</span>
+              <span className="sdu-spec-label">Sinkronisasi</span>
               <strong className="sdu-spec-val highlight">Instan (0.2s)</strong>
             </div>
           </div>
@@ -296,14 +295,13 @@ function AdminHarga() {
               </div>
               <div>
                 <div className="sdu-bonus-eyebrow-row">
-                  <span className="sdu-bonus-eyebrow">PROGRAM INSENTIF VOLUME WARGA</span>
                   <span className={`sdu-bonus-status-badge ${bonusIsActive ? "active" : "inactive"}`}>
                     <span className="dot" />
-                    {bonusIsActive ? "Target Bonus Aktif" : "Target Bonus Dinonaktifkan"}
+                    {bonusIsActive ? "Target bonus aktif" : "Target bonus dinonaktifkan"}
                   </span>
                 </div>
                 <h3 className="sdu-bonus-title">
-                  Kelola Target Berat & Bonus Transaksi Warga
+                  Kelola target berat dan bonus transaksi warga
                 </h3>
                 <p className="sdu-bonus-desc">
                   Atur ambang batas bobot setor sampah dan besaran bonus tunai yang otomatis ditambahkan ke total tebusan saat warga memenuhi target dalam satu transaksi.

@@ -69,9 +69,8 @@ function AdminDashboard() {
 
   return (
     <AdminLayout
-      eyebrow="PANEL OPERASIONAL PUSAT • Ringkasan Kinerja Depo"
-      title={`Selamat Datang, ${user.nama} 👋`}
-      subtitle="Pantau volume transaksi daur ulang, pergerakan armada penjemputan, dan distribusi saldo warga hari ini."
+      title={`Selamat datang, ${user.nama}`}
+      subtitle="Pantau volume transaksi daur ulang, pergerakan armada penjemputan, dan distribusi dana warga hari ini."
       rightActions={headerRight}
     >
       <div className="sdu-admin-dashboard-body">

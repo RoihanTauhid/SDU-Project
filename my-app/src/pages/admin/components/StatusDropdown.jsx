@@ -25,10 +25,10 @@ function StatusDropdown({ item, updateStatus }) {
         onChange={(e) => updateStatus(item.id, e.target.value)}
         title="Ubah status transaksi"
       >
-        <option value="Menunggu">🕒 Menunggu</option>
-        <option value="Diproses">🔄 Diproses</option>
-        <option value="Dijemput">🚚 Dijemput (Kurir OTW)</option>
-        <option value="Selesai">✅ Selesai & Cair</option>
+        <option value="Menunggu">Menunggu</option>
+        <option value="Diproses">Diproses</option>
+        <option value="Dijemput">Dijemput (Kurir menuju lokasi)</option>
+        <option value="Selesai">Selesai & cair</option>
       </select>
       <span className="sdu-select-chevron">▾</span>
     </div>

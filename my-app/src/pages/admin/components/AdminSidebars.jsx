@@ -75,13 +75,19 @@ function AdminSidebar() {
         </div>
 
         <button
-          className="sdu-admin-hamburger"
+          className={`sdu-admin-hamburger ${mobileOpen ? "open" : ""}`}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle Navigation"
+          aria-expanded={mobileOpen}
         >
           <FontAwesomeIcon icon={mobileOpen ? faXmark : faBars} />
         </button>
       </div>
+
+      <div
+        className={`sdu-admin-sidebar-backdrop ${mobileOpen ? "open" : ""}`}
+        onClick={() => setMobileOpen(false)}
+      />
 
       {/* Main Admin Sidebar */}
       <aside className={`sdu-admin-sidebar ${mobileOpen ? "open" : ""}`}>
@@ -96,7 +102,7 @@ function AdminSidebar() {
               <span className="sdu-aside-sub">Sistem Daur Ulang</span>
             </div>
           </div>
-          <span className="sdu-aside-panel-badge">ADMIN PANEL</span>
+          <span className="sdu-aside-panel-badge">Panel Admin</span>
         </div>
 
         {/* Navigation Menu */}

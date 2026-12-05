@@ -5,16 +5,15 @@
 .sdu-admin-charts-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 18px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 14px;
 }
 
 .sdu-chart-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 20px 22px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  border-radius: 14px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
 }
@@ -43,13 +42,13 @@
 }
 
 .sdu-chart-icon-box.green {
-  background: #ecfdf5;
-  color: #059669;
+  background: #e6f4ea;
+  color: #006241;
 }
 
 .sdu-chart-icon-box.blue {
-  background: #eff6ff;
-  color: #2563eb;
+  background: #e0f2fe;
+  color: #0284c7;
 }
 
 .sdu-chart-title {
@@ -66,21 +65,21 @@
 
 .sdu-chart-badge {
   font-size: 11px;
-  font-weight: 800;
-  color: #059669;
-  background: #ecfdf5;
+  font-weight: 700;
+  color: #006241;
+  background: #e6f4ea;
   padding: 3px 8px;
   border-radius: 6px;
 }
 
 .sdu-chart-canvas-wrap {
   position: relative;
-  height: 280px;
+  height: 240px;
   width: 100%;
 }
 
 .sdu-chart-canvas-wrap.doughnut {
-  height: 280px;
+  height: 240px;
 }
 
 @media (max-width: 1024px) {

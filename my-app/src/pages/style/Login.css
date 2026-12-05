@@ -6,13 +6,13 @@
   min-height: 100vh;
   display: flex;
   background: #f8fafc;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* ===== PANEL KIRI - BRANDING ===== */
 .auth-branding {
   width: 45%;
-  background: linear-gradient(135deg, #0b3d2e 0%, #155e42 60%, #10b981 100%);
+  background: #006241;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -22,10 +22,7 @@
 }
 
 .branding-blob {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  pointer-events: none;
+  display: none;
 }
 
 .branding-blob-1 {
@@ -343,9 +340,25 @@
     width: 100%;
     padding: 32px 20px;
   }
+  .auth-page.login-page {
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #f8fafc;
+  }
+  .auth-page.login-page .auth-branding {
+    display: none;
+  }
   .auth-form-section {
     width: 100%;
     padding: 28px 16px;
+  }
+  .auth-page.login-page .auth-form-section {
+    flex: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 16px;
   }
   .login-form {
     padding: 28px 24px;

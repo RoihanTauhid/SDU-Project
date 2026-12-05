@@ -5,27 +5,24 @@
 .sdu-admin-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
 .sdu-admin-kpi-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 18px 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  border-radius: 14px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  transition: all 0.2s ease;
+  gap: 8px;
+  transition: border-color 0.2s ease;
 }
 
 .sdu-admin-kpi-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.06);
-  transform: translateY(-2px);
+  border-color: #006241;
 }
 
 .sdu-kpi-top {
@@ -35,9 +32,8 @@
 }
 
 .sdu-kpi-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-size: 12px;
+  font-weight: 600;
   color: #64748b;
 }
 
@@ -52,13 +48,13 @@
 }
 
 .sdu-kpi-icon-wrap.green {
-  background: #ecfdf5;
-  color: #059669;
+  background: #e6f4ea;
+  color: #006241;
 }
 
 .sdu-kpi-icon-wrap.blue {
-  background: #eff6ff;
-  color: #2563eb;
+  background: #e0f2fe;
+  color: #0284c7;
 }
 
 .sdu-kpi-icon-wrap.amber {
@@ -67,7 +63,7 @@
 }
 
 .sdu-kpi-icon-wrap.forest {
-  background: #0f3e2e;
+  background: #006241;
   color: #ffffff;
 }
 
@@ -80,8 +76,10 @@
 }
 
 .sdu-kpi-value {
-  font-size: 24px;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
   color: #0f172a;
   letter-spacing: -0.02em;
 }
@@ -109,13 +107,13 @@
 }
 
 .sdu-kpi-badge.green {
-  background: #ecfdf5;
-  color: #047857;
+  background: #e6f4ea;
+  color: #006241;
 }
 
 .sdu-kpi-badge.blue {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: #e0f2fe;
+  color: #0369a1;
 }
 
 .sdu-kpi-badge.amber {
@@ -125,7 +123,7 @@
 
 .sdu-kpi-badge.forest {
   background: #f1f5f9;
-  color: #0f3e2e;
+  color: #006241;
 }
 
 .sdu-kpi-sub {

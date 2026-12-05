@@ -133,24 +133,21 @@ function Struk() {
           {/* Header Section */}
           <div className="sdu-struk-header">
             <div className="sdu-struk-header-info">
-              <span className="sdu-struk-eyebrow">
-                <FontAwesomeIcon icon={faReceipt} /> DOKUMEN RESMI TRANSAKSI
-              </span>
-              <h1 className="sdu-struk-title">Struk & Bukti Penimbangan</h1>
+              <h1 className="sdu-struk-title">Struk dan bukti penimbangan</h1>
               <p className="sdu-struk-subtitle">
                 Arsip digital resmi seluruh bukti penimbangan, slip tebusan, dan
-                pencairan dana sampah daur ulang Anda.
+                pencairan dana Sistem Daur Ulang Anda.
               </p>
             </div>
 
             {/* Right KPI Summary */}
             <div className="sdu-struk-summary-chips">
               <div className="sdu-struk-kpi">
-                <span className="sdu-kpi-lbl">TOTAL STRUK TERBIT</span>
+                <span className="sdu-kpi-lbl">Total struk terbit</span>
                 <strong className="sdu-kpi-val green">{metrics.totalStruk} Slip</strong>
               </div>
               <div className="sdu-struk-kpi">
-                <span className="sdu-kpi-lbl">TOTAL DANA DICAIRKAN</span>
+                <span className="sdu-kpi-lbl">Total dana dicairkan</span>
                 <strong className="sdu-kpi-val emerald">
                   Rp {metrics.totalDanaCair.toLocaleString("id-ID")}
                 </strong>
@@ -264,7 +261,7 @@ function Struk() {
                               <strong className="sdu-struk-code">{strukCode}</strong>
                             </div>
                             <span className="sdu-struk-date">
-                              {formatTanggal(item.created_at)} • {formatJam(item.created_at)} WIB
+                              {formatTanggal(item.created_at)}, {formatJam(item.created_at)} WIB
                             </span>
                           </td>
                           <td>
@@ -364,7 +361,7 @@ function Struk() {
                   <FontAwesomeIcon icon={faRecycle} />
                 </div>
                 <div>
-                  <h3>SLIP DIGITAL PENIMBANGAN</h3>
+                  <h3>Slip Digital Penimbangan</h3>
                   <span>SDU - Sistem Daur Ulang Digital Indonesia</span>
                 </div>
               </div>
@@ -491,7 +488,7 @@ function Struk() {
                     {/* Total Settlement Box */}
                     <div className="sdu-slip-total-box">
                       <div>
-                        <span>TOTAL DANA DITERIMA WARGA:</span>
+                        <span>Total dana diterima warga</span>
                         {bonusAmount > 0 && (
                           <div style={{ fontSize: "11px", color: "#059669", fontWeight: 700, marginTop: "2px" }}>
                             (Termasuk bonus target Rp {bonusAmount.toLocaleString("id-ID")})

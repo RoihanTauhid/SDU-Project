@@ -84,7 +84,7 @@ function TransactionCard({ item, updateStatus }) {
     } else if (status === "Dijemput") {
       pesanStatus = "kurir SDU sedang dalam perjalanan menuju alamat Anda dengan motor listrik berstempel timbang resmi.";
     } else if (status === "Selesai") {
-      pesanStatus = "setoran sampah daur ulang Anda telah ditimbang & dana telah dicairkan secara instan. Terima kasih!";
+      pesanStatus = "setoran Sistem Daur Ulang Anda telah ditimbang & dana telah dicairkan secara instan. Terima kasih!";
     }
 
     const templatePesan = `Halo Kak ${namaWarga}, dari Depo Operasional SDU.\n\nDetail Penjemputan (${codeTrx}):\n- Kategori: ${item.kategori}\n- Bobot: ${beratKg} Kg\n- Nilai Tebusan: Rp ${nominal}\n- Titik: ${item.lokasi || "-"}\n\nStatus: *${status}*, ${pesanStatus}`;

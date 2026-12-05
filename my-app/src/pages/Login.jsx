@@ -92,7 +92,7 @@ function Login() {
   };
 
   return (
-    <div className="auth-page">
+    <div className="auth-page login-page">
       {/* ===== PANEL KIRI - BRANDING ===== */}
       <div className="auth-branding">
         <div className="branding-blob branding-blob-1" />
@@ -108,7 +108,7 @@ function Login() {
           </div>
           <h2>SDU</h2>
           <p className="branding-tagline">
-            Transaksi Sampah Daur Ulang Yang Mudah
+            Transaksi Sistem Daur Ulang Yang Mudah
           </p>
 
           <div className="branding-quote">
@@ -133,9 +133,9 @@ function Login() {
               <span>Kembali ke Beranda</span>
             </Link>
           </div>
-          <h1>Selamat Datang Kembali</h1>
+          <h1>Masuk ke akun SDU</h1>
           <p className="form-subtitle">
-            Masuk dengan username atau nomor HP terverifikasi Anda
+            Gunakan username atau nomor HP terverifikasi Anda
           </p>
 
           {alertBox && (

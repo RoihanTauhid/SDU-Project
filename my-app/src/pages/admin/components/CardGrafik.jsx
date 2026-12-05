@@ -29,12 +29,12 @@ ChartJS.register(
 );
 
 const WARNA_KATEGORI = [
-  "#0f3e2e",
-  "#059669",
-  "#10b981",
-  "#2563eb",
+  "#006241",
+  "#0284c7",
   "#d97706",
-  "#8b5cf6",
+  "#0d9488",
+  "#475569",
+  "#6366f1",
 ];
 
 function CardGrafik() {
@@ -69,8 +69,8 @@ function CardGrafik() {
           grafikData.length > 0
             ? grafikData.map((item) => item.total)
             : [4, 7, 12, 18, 24, 27],
-        backgroundColor: "#059669",
-        hoverBackgroundColor: "#0f3e2e",
+        backgroundColor: "#006241",
+        hoverBackgroundColor: "#004d34",
         borderRadius: 8,
         maxBarThickness: 36,
       },
@@ -86,20 +86,20 @@ function CardGrafik() {
       },
       tooltip: {
         backgroundColor: "#0f172a",
-        titleFont: { family: "'Plus Jakarta Sans', sans-serif", size: 12 },
-        bodyFont: { family: "'Plus Jakarta Sans', sans-serif", size: 12 },
+        titleFont: { family: "'IBM Plex Sans', sans-serif", size: 12 },
+        bodyFont: { family: "'IBM Plex Sans', sans-serif", size: 12 },
         padding: 10,
         cornerRadius: 8,
       },
     },
     scales: {
       x: {
-        ticks: { color: "#64748b", font: { family: "'Plus Jakarta Sans', sans-serif", size: 12 } },
+        ticks: { color: "#64748b", font: { family: "'IBM Plex Sans', sans-serif", size: 12 } },
         grid: { display: false },
         border: { display: false },
       },
       y: {
-        ticks: { color: "#64748b", font: { family: "'Plus Jakarta Sans', sans-serif", size: 12 }, stepSize: 5 },
+        ticks: { color: "#64748b", font: { family: "'IBM Plex Sans', sans-serif", size: 12 }, stepSize: 5 },
         grid: { color: "#f1f5f9" },
         border: { display: false },
       },
@@ -133,15 +133,15 @@ function CardGrafik() {
         position: "bottom",
         labels: {
           color: "#475569",
-          font: { family: "'Plus Jakarta Sans', sans-serif", size: 11, weight: 600 },
+          font: { family: "'IBM Plex Sans', sans-serif", size: 11, weight: 600 },
           boxWidth: 12,
           padding: 14,
         },
       },
       tooltip: {
         backgroundColor: "#0f172a",
-        titleFont: { family: "'Plus Jakarta Sans', sans-serif", size: 12 },
-        bodyFont: { family: "'Plus Jakarta Sans', sans-serif", size: 12 },
+        titleFont: { family: "'IBM Plex Sans', sans-serif", size: 12 },
+        bodyFont: { family: "'IBM Plex Sans', sans-serif", size: 12 },
         padding: 10,
         cornerRadius: 8,
       },

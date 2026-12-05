@@ -214,7 +214,7 @@ export default function KurirDashboard() {
     const kurirNama = profil?.nama || "Kurir SDU";
 
     const text = encodeURIComponent(
-      `Halo Kak ${namaWarga}, saya ${kurirNama} dari tim penjemput Sampah Jadi Uang (SDU).\n\nSaya sedang menuju lokasi penjemputan untuk order ${orderCode} (${item.kategori || "Sampah"}). Mohon standby di lokasi ya Kak. Terima kasih! 🙏`
+      `Halo Kak ${namaWarga}, saya ${kurirNama} dari tim penjemput Sistem Daur Ulang (SDU).\n\nSaya sedang menuju lokasi penjemputan untuk order ${orderCode} (${item.kategori || "Sampah"}). Mohon standby di lokasi ya Kak. Terima kasih! 🙏`
     );
 
     window.open(`https://wa.me/${cleanPhone}?text=${text}`, "_blank");
@@ -234,7 +234,6 @@ export default function KurirDashboard() {
       <header className="sdu-kurir-header">
         <div className="sdu-kurir-header-top">
           <div className="sdu-kurir-brand">
-            <span className="sdu-kurir-logo-pill">SDU DISPATCH</span>
             <h1>Dashboard Kurir</h1>
           </div>
 
@@ -300,7 +299,7 @@ export default function KurirDashboard() {
                   <FontAwesomeIcon
                     icon={profil.jenis_kendaraan === "Mobil" ? faCar : faMotorcycle}
                   />
-                  {profil.jenis_kendaraan || "Motor"} • {profil.plat_kendaraan}
+                  {profil.jenis_kendaraan || "Motor"}, {profil.plat_kendaraan}
                 </span>
                 <span className="hp-badge">
                   <FontAwesomeIcon icon={faPhone} />
@@ -472,15 +471,15 @@ export default function KurirDashboard() {
                     {/* Waste Breakdown Strip */}
                     <div className="sdu-pickup-waste-strip">
                       <div className="waste-col">
-                        <span className="sub-lbl">KATEGORI</span>
+                        <span className="sub-lbl">Kategori</span>
                         <strong className="val-lbl">{item.kategori || "Campur"}</strong>
                       </div>
                       <div className="waste-col">
-                        <span className="sub-lbl">EST. BOBOT</span>
+                        <span className="sub-lbl">Est. bobot</span>
                         <strong className="val-lbl highlight">{beratKg} Kg</strong>
                       </div>
                       <div className="waste-col">
-                        <span className="sub-lbl">TEBUSAN WARGA</span>
+                        <span className="sub-lbl">Tebusan warga</span>
                         <strong className="val-lbl green">
                           Rp {totalRupiah.toLocaleString("id-ID")}
                         </strong>
@@ -601,15 +600,15 @@ export default function KurirDashboard() {
 
                     <div className="sdu-pickup-waste-strip">
                       <div className="waste-col">
-                        <span className="sub-lbl">KATEGORI</span>
+                        <span className="sub-lbl">Kategori</span>
                         <strong className="val-lbl">{item.kategori}</strong>
                       </div>
                       <div className="waste-col">
-                        <span className="sub-lbl">TOTAL BERAT</span>
+                        <span className="sub-lbl">Total berat</span>
                         <strong className="val-lbl highlight">{beratKg} Kg</strong>
                       </div>
                       <div className="waste-col">
-                        <span className="sub-lbl">NILAI DITERIMA</span>
+                        <span className="sub-lbl">Nilai diterima</span>
                         <strong className="val-lbl green">
                           Rp {totalRupiah.toLocaleString("id-ID")}
                         </strong>

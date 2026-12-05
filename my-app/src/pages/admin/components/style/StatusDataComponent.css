@@ -5,10 +5,9 @@
 .sdu-pipeline-section {
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 18px 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-  margin-bottom: 20px;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
 
 .sdu-pipeline-header {
@@ -50,8 +49,7 @@
 }
 
 .sdu-pipeline-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  border-color: #cbd5e1;
 }
 
 .sdu-pipeline-card.menunggu {

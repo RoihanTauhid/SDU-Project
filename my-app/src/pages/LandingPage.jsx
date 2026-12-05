@@ -12,7 +12,6 @@ import {
   faMoneyBillWave,
   faBoxesPacking,
   faCalendarCheck,
-  faArrowRight,
   faStar,
   faShieldHalved,
   faLocationDot,
@@ -81,21 +80,13 @@ function LandingPage() {
         <div className="sdu-hero-container">
           {/* Left Text Column */}
           <div className="sdu-hero-left">
-            <div className="sdu-pill-badge">
-              <span className="sdu-pill-icon">🌱</span>
-              <span>Solusi Praktis Pilah Sampah Rumah Tangga</span>
-            </div>
-
             <h1 className="sdu-hero-title">
-              Ubah Sampah Jadi{" "}
-              <span className="sdu-title-highlight">Berkah & Rupiah</span>{" "}
-              bersama SDU
+              Ubah sampah terpilah jadi pendapatan langsung dari rumah
             </h1>
 
             <p className="sdu-hero-desc">
-              Solusi praktis jemput sampah terpilah langsung ke depan pintu rumah
-              Anda. Dapatkan timbangan presisi, pencairan tunai atau transfer
-              instan, serta kontribusi nyata menjaga bumi.
+              Jemput sampah terpilah langsung ke depan pintu rumah Anda dengan
+              timbangan terbuka dan pencairan tunai atau transfer tanpa potongan.
             </p>
 
             <div className="sdu-hero-actions desktop-only">
@@ -103,15 +94,14 @@ function LandingPage() {
                 className="sdu-btn-primary"
                 onClick={() => navigate("/transaksi")}
               >
-                <span>Mulai Setor Sampah</span>
-                <FontAwesomeIcon icon={faArrowRight} />
+                <span>Ajukan penjemputan</span>
               </button>
 
               <button
                 className="sdu-btn-secondary"
                 onClick={scrollToCaraKerja}
               >
-                <span>Pelajari Cara Kerja</span>
+                <span>Pelajari cara kerja</span>
               </button>
             </div>
 
@@ -234,15 +224,14 @@ function LandingPage() {
                 className="sdu-btn-primary"
                 onClick={() => navigate("/transaksi")}
               >
-                <span>Mulai Setor Sampah</span>
-                <FontAwesomeIcon icon={faArrowRight} />
+                <span>Ajukan penjemputan</span>
               </button>
 
               <button
                 className="sdu-btn-secondary"
                 onClick={scrollToCaraKerja}
               >
-                <span>Pelajari Cara Kerja</span>
+                <span>Pelajari cara kerja</span>
               </button>
             </div>
           </div>
@@ -256,21 +245,17 @@ function LandingPage() {
         <div className="sdu-section-container">
           <div className="sdu-section-header-row">
             <div>
-              <span className="sdu-section-eyebrow">
-                TENTANG SDU & MITRA DAUR ULANG
-              </span>
               <h2 className="sdu-section-title">
-                Menghubungkan Dapur Keluarga dengan Pabrik Daur Ulang Nasional
+                Menghubungkan rumah tangga dengan mitra daur ulang
               </h2>
               <p className="sdu-section-subtitle">
-                SDU hadir untuk memangkas rantai perantara. Kami mendistribusikan
-                material terpilah langsung ke agen/pabrik peleburan dengan
-                transparansi harga komoditas terkini secara berkala.
+                Kami mendistribusikan material terpilah langsung ke agen dan pabrik
+                peleburan dengan harga komoditas yang diperbarui berkala.
               </p>
             </div>
 
             <div className="sdu-header-tag-pill">
-              <span>📈 Penyesuaian volume & estimasi berdasarkan tonase pabrik</span>
+              <span>Penyesuaian estimasi mengikuti tonase pabrik</span>
             </div>
           </div>
 
@@ -399,13 +384,11 @@ function LandingPage() {
       <section className="sdu-steps-section" id="cara-kerja">
         <div className="sdu-section-container">
           <div className="sdu-center-header">
-            <span className="sdu-section-eyebrow">ALUR PENGUMPULAN SEDERHANA</span>
             <h2 className="sdu-section-title">
-              4 Langkah Praktis Menyetor Sampah dari Rumah
+              Empat langkah setor sampah dari rumah
             </h2>
             <p className="sdu-section-subtitle">
-              Tidak perlu repot cari tempat penampungan. Cukup siapkan dari rumah
-              dengan langkah mudah:
+              Tidak perlu mengantar sendiri ke penampungan. Siapkan material terpilah dari rumah:
             </p>
           </div>
 
@@ -485,10 +468,9 @@ function LandingPage() {
         <div className="sdu-section-container">
           <div className="sdu-impact-header">
             <div>
-              <span className="sdu-impact-eyebrow">DAMPAK KOLABORASI</span>
-              <h2 className="sdu-impact-title">Hasil Nyata untuk Bumi & Warga</h2>
+              <h2 className="sdu-impact-title">Hasil kolaborasi warga dan depo</h2>
             </div>
-            <span className="sdu-impact-sync">● Pembaruan data otomatis</span>
+            <span className="sdu-impact-sync">Pembaruan data otomatis</span>
           </div>
 
           <div className="sdu-impact-grid">
@@ -543,12 +525,11 @@ function LandingPage() {
       <section className="sdu-testi-section" id="testimoni">
         <div className="sdu-section-container">
           <div className="sdu-center-header">
-            <span className="sdu-section-eyebrow">CERITA WARGA</span>
             <h2 className="sdu-section-title">
-              Pengalaman Mereka yang Sudah Memulai
+              Pengalaman warga yang sudah menyetor
             </h2>
             <p className="sdu-section-subtitle">
-              Kesan dan cerita nyata penjemputan sampah terpilah tanpa ribet.
+              Cerita penjemputan sampah terpilah langsung dari rumah tangga dan pelaku usaha.
             </p>
           </div>
 
@@ -623,15 +604,11 @@ function LandingPage() {
           <div className="sdu-cta-card">
             {/* Left Column */}
             <div className="sdu-cta-left">
-              <div className="sdu-pill-badge small">
-                <span>Mulai Langkah Kecil</span>
-              </div>
               <h2 className="sdu-cta-title">
-                Mulai Dari Satu Kantong Terpilah Hari Ini
+                Mulai dari satu kantong terpilah hari ini
               </h2>
               <p className="sdu-cta-desc">
-                Daftarkan alamat rumah Anda sekarang dan dapatkan bonus poin reward
-                sebesar Rp 5.000 untuk setoran perdana minimal 5 Kg.
+                Daftarkan alamat rumah Anda dan dapatkan bonus Rp 5.000 untuk setoran pertama yang memenuhi target berat.
               </p>
               <div className="sdu-cta-buttons">
                 <button
@@ -698,7 +675,7 @@ function LandingPage() {
               <div>
                 <span className="sdu-brand-title">SDU</span>
                 <span className="sdu-brand-subtitle">
-                  SISTEM DAUR ULANG DIGITAL INDONESIA
+                  Sistem Daur Ulang Digital Indonesia
                 </span>
               </div>
             </div>

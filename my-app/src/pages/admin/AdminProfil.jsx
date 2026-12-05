@@ -6,7 +6,6 @@ import { faUserGear } from "@fortawesome/free-solid-svg-icons";
 function AdminProfil() {
   return (
     <AdminLayout
-      eyebrow="PENGATURAN AKUN OPERASIONAL"
       title="Profil Admin Depo"
       subtitle="Perbarui identitas profil operasional dan kontak WhatsApp depo Anda."
       icon={faUserGear}

@@ -13,11 +13,11 @@ function WaButton({ item }) {
 
     let pesanStatus = "";
     if (status === "Menunggu" || status === "Diproses") {
-      pesanStatus = "kami ingin mengonfirmasi jadwal penjemputan sampah daur ulang Anda.";
+      pesanStatus = "kami ingin mengonfirmasi jadwal penjemputan Sistem Daur Ulang Anda.";
     } else if (status === "Dijemput") {
       pesanStatus = "tim penjemput SDU sedang menuju lokasi Anda untuk penjemputan.";
     } else if (status === "Selesai") {
-      pesanStatus = "transaksi sampah daur ulang Anda telah selesai. Terima kasih telah berkontribusi bersama SDU!";
+      pesanStatus = "transaksi Sistem Daur Ulang Anda telah selesai. Terima kasih telah berkontribusi bersama SDU!";
     } else {
       pesanStatus = "kami ingin mengonfirmasi transaksi daur ulang Anda.";
     }

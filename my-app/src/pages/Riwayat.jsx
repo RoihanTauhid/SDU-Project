@@ -873,7 +873,7 @@ function Riwayat() {
                   <FontAwesomeIcon icon={faRecycle} />
                 </div>
                 <div>
-                  <h3>SLIP DIGITAL PENIMBANGAN</h3>
+                  <h3>Slip Digital Penimbangan</h3>
                   <span>SDU - Sistem Daur Ulang Indonesia</span>
                 </div>
               </div>
@@ -951,7 +951,7 @@ function Riwayat() {
 
               <div className="sdu-slip-total-box">
                 <div>
-                  <span>TOTAL PENCAIRAN DANA</span>
+                  <span>Total pencairan dana</span>
                   {Number(selectedSlip.bonus) > 0 && (
                     <div style={{ fontSize: "11px", color: "#059669", fontWeight: 700 }}>
                       Termasuk +Rp {Number(selectedSlip.bonus).toLocaleString("id-ID")} (bonus target)
@@ -1002,7 +1002,6 @@ function Riwayat() {
             {/* Modal Header */}
             <div className="sdu-popup-header">
               <div className="sdu-popup-title-wrap">
-                <span className="sdu-popup-badge">RINCIAN TRANSAKSI</span>
                 <h3 className="sdu-popup-code">
                   #TRX-2026-{String(selectedDetail.id).padStart(3, "0")}
                 </h3>

@@ -428,7 +428,7 @@ function AdminKurir() {
                       <div className="sdu-kcard-meta">
                         <h4 className="sdu-kcard-name">{kurir.nama}</h4>
                         <span className="sdu-kcard-sub">
-                          @{kurir.username || "kurir"} • {kurir.jenis_kelamin}, {kurir.umur} thn
+                          @{kurir.username || "kurir"}, {kurir.jenis_kelamin}, {kurir.umur} thn
                         </span>
                       </div>
                     </div>
@@ -761,7 +761,7 @@ function AdminKurir() {
               <div className="sdu-modal-header">
                 <div>
                   <h3>Berkas Dokumen: {docModalKurir.nama}</h3>
-                  <p>Plat: {docModalKurir.plat_kendaraan} • {docModalKurir.jenis_kendaraan}</p>
+                  <p>Plat {docModalKurir.plat_kendaraan} ({docModalKurir.jenis_kendaraan})</p>
                 </div>
                 <button className="sdu-modal-close" onClick={() => setDocModalKurir(null)}>
                   <FontAwesomeIcon icon={faXmark} />

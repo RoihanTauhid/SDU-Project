@@ -234,7 +234,7 @@ function AdminTransaksi() {
           <FontAwesomeIcon icon={faScaleBalanced} />
         </div>
         <div className="sdu-chip-text-wrap">
-          <span className="sdu-chip-sub">TOTAL MUATAN</span>
+          <span className="sdu-chip-sub">Total muatan</span>
           <span className="sdu-chip-val green">{metrics.totalKg} Kg</span>
         </div>
       </div>
@@ -244,7 +244,7 @@ function AdminTransaksi() {
           <FontAwesomeIcon icon={faReceipt} />
         </div>
         <div className="sdu-chip-text-wrap">
-          <span className="sdu-chip-sub">EST. NILAI TEBUSAN</span>
+          <span className="sdu-chip-sub">Estimasi nilai tebusan</span>
           <span className="sdu-chip-val amber">
             Rp {metrics.totalNominal.toLocaleString("id-ID")}
           </span>
@@ -255,9 +255,8 @@ function AdminTransaksi() {
 
   return (
     <AdminLayout
-      eyebrow="OPERASIONAL LAPANGAN • Real-Time Dispatch Center"
-      title="Kelola Transaksi Penjemputan Sampah"
-      subtitle="Pantau, verifikasi timbangan, ubah status, dan koordinasikan kurir jemput langsung ke titik GPS warga."
+      title="Kelola transaksi penjemputan sampah"
+      subtitle="Pantau, verifikasi timbangan, ubah status, dan koordinasikan kurir jemput ke titik GPS warga."
       rightActions={headerRightChips}
     >
       <div className="sdu-transaksi-content-wrapper">
@@ -542,7 +541,6 @@ function AdminTransaksi() {
             {/* Header */}
             <div className="sdu-popup-header">
               <div className="sdu-popup-title-wrap">
-                <span className="sdu-popup-badge">DISPATCH & KONTROL TRANSAKSI</span>
                 <h3 className="sdu-popup-code">
                   #SDU-TRX-{String(selectedDetail.id).padStart(4, "0")}
                 </h3>
@@ -575,7 +573,7 @@ function AdminTransaksi() {
               {/* Citizen Information */}
               <div className="sdu-admin-warga-card">
                 <div className="sdu-warga-header">
-                  <span className="sdu-detail-micro-label">INFORMASI WARGA / PENYETOR</span>
+                  <span className="sdu-detail-micro-label">Informasi penyetor</span>
                   <div className="sdu-warga-name-row">
                     <strong>{selectedDetail.nama || "Warga SDU"}</strong>
                     {selectedDetail.no_hp && (
@@ -775,7 +773,7 @@ function AdminTransaksi() {
               <div>
                 <h3>Tugaskan Kurir Penjemputan</h3>
                 <p>
-                  Order: <strong>#SDU-TRX-{String(trxToAssign.id).padStart(4, "0")}</strong> • {trxToAssign.nama || "Warga"} ({trxToAssign.lokasi})
+                  Order: <strong>#SDU-TRX-{String(trxToAssign.id).padStart(4, "0")}</strong>, {trxToAssign.nama || "Warga"} ({trxToAssign.lokasi})
                 </p>
               </div>
               <button
@@ -790,7 +788,7 @@ function AdminTransaksi() {
             </div>
 
             <div className="sdu-assign-hint">
-              💡 <em>Kurir yang sedang bertugas tetap dapat ditugaskan untuk penjemputan searah / searea.</em>
+              Kurir yang sedang bertugas tetap dapat ditugaskan untuk penjemputan searah atau searea.
             </div>
 
             {kurirList.length === 0 ? (
@@ -824,7 +822,7 @@ function AdminTransaksi() {
                             {isCurrent && <span className="sdu-tag-current">Kurir Saat Ini</span>}
                           </div>
                           <span className="sdu-assign-k-veh">
-                            {k.jenis_kendaraan} • {k.plat_kendaraan}
+                            {k.jenis_kendaraan}, {k.plat_kendaraan}
                           </span>
                         </div>
                       </div>
